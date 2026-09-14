@@ -9,13 +9,13 @@ const codeLines = [
   { html: '<span class="syn-bracket">&lt;</span><span class="syn-tag">section</span> <span class="syn-attr">class</span><span class="syn-bracket">=</span><span class="syn-string">"blog"</span><span class="syn-bracket">&gt;</span>' },
   { html: '  <span class="syn-bracket">&lt;</span><span class="syn-tag">ul</span> <span class="syn-attr">class</span><span class="syn-bracket">=</span><span class="syn-string">"post-list"</span><span class="syn-bracket">&gt;</span>' },
   ...posts.map(p => ({
-    html: `    <span class="syn-bracket">&lt;</span><span class="syn-tag">li</span><span class="syn-bracket">&gt;&lt;</span><span class="syn-tag">a</span><span class="syn-bracket">&gt;</span><a class="code-post-link" href="/blog/${p.slug}">${p.data.title}</a><span class="syn-bracket">&lt;/</span><span class="syn-tag">a</span><span class="syn-bracket">&gt;&lt;/</span><span class="syn-tag">li</span><span class="syn-bracket">&gt;</span>`,
+    html: `    <span class="syn-bracket">&lt;</span><span class="syn-tag">li</span><span class="syn-bracket">&gt;&lt;</span><span class="syn-tag">a</span><span class="syn-bracket">&gt;</span><a class="code-post-link" href="/blog/${p.slug}"><span class="en">${p.data.title}</span><span class="ru">${p.data.titleRu ?? p.data.title}</span></a><span class="syn-bracket">&lt;/</span><span class="syn-tag">a</span><span class="syn-bracket">&gt;&lt;/</span><span class="syn-tag">li</span><span class="syn-bracket">&gt;</span>`,
   })),
   { html: '  <span class="syn-bracket">&lt;/</span><span class="syn-tag">ul</span><span class="syn-bracket">&gt;</span>' },
   { html: '<span class="syn-bracket">&lt;/</span><span class="syn-tag">section</span><span class="syn-bracket">&gt;</span>' },
 ];
 ---
-<IdeLayout title="blog" section="blog" currentPath="/blog" codeInteractive={true}>
+<IdeLayout title="blog" section="blog" sectionRu="блог" currentPath="/blog" codeInteractive={true}>
   <Fragment slot="code">
     {codeLines.map((line, i) => (
       <div class="code-line">
@@ -49,9 +49,15 @@ const codeLines = [
               {post.data.date.toISOString().slice(0, 7)}
             </time>
             <div>
-              <div class="writing-title">{post.data.title}</div>
+              <div class="writing-title">
+                <span class="en">{post.data.title}</span>
+                <span class="ru">{post.data.titleRu ?? post.data.title}</span>
+              </div>
               {post.data.blurb && (
-                <div class="writing-blurb">{post.data.blurb}</div>
+                <div class="writing-blurb">
+                  <span class="en">{post.data.blurb}</span>
+                  <span class="ru">{post.data.blurbRu ?? post.data.blurb}</span>
+                </div>
               )}
             </div>
           </a>

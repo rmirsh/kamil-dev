@@ -1,8 +1,12 @@
 ---
 title: "Context packs: preserving project knowledge across sessions"
+titleRu: "Контекст-пак: как сохранить знания о проекте между сессиями"
 date: 2026-09-13
 blurb: "A context pack records the architecture, terminology, standards, constraints, examples, and past agent failures that should survive between coding sessions."
+blurbRu: "Контекст-пак хранит архитектуру, терминологию, стандарты, ограничения, примеры и прошлые ошибки агента, которые должны переживать смену сессий."
 ---
+
+<div class="en">
 
 This follows my post about spec-driven development.
 
@@ -80,3 +84,86 @@ After that, I use `failure-log.md`. When the agent does something wrong, I expla
 Once the work is done, I review the log and update the context pack. Sometimes a rule needs clarification. Sometimes I add an anti-pattern or example. That is how feedback from one conversation becomes context for the next task.
 
 You do not need this many files on day one. Start with the things you are tired of explaining to the agent, then add context as you work.
+
+</div>
+
+<div class="ru">
+
+В продолжение поста про разработку на основе спецификаций.
+
+Представь, ты пишешь проект с кодинг-агентом. Объясняешь ему архитектуру, что где лежит, как запускать тесты, как у вас принято их писать и какие данные не должны оказаться в логах. Вы разобрались, почему вот этот модуль лучше не трогать и почему пользователь у вас называется сотрудником. Потом открываешь новую сессию, и всё по новой.
+
+Чтобы не объяснять всё заново, я собрал контекст-пак. Это набор файлов со знаниями о проекте, которые агент должен учитывать в работе. В моём OpenSpec он привязан к процессу через `config.yaml`. Вот сокращённый фрагмент:
+
+```yaml
+schema: spec-driven
+
+context: |
+  If descriptions in _raw conflict with the current code, trust the code.
+  Bring disputed points to the human.
+
+  Before creating ANY artifact, read these files in openspec/context/:
+  - 00-start-here.md: navigation and key prohibitions
+  - 01-product-context.md: product, scenarios, and what must not break
+  - 02-domain-glossary.md: domain terminology
+  - 04-engineering-standards.md: coding conventions
+  - 05-security-and-compliance.md: data and restrictions
+  - 07-anti-patterns.md: deprecated approaches and what to avoid
+  If required context is missing, do NOT guess. State what is missing.
+
+rules:
+  proposal:
+    - Always fill in Scope and Non-goals. Nothing outside the scope.
+  specs:
+    - If descriptions in _raw conflict with the code, trust the code. Do not guess.
+    - Use the Given/When/Then format.
+  design:
+    - Follow invariants in 03-architecture.md and relevant ADRs in context/ADR/.
+  tasks:
+    - Do not refactor outside the task. Patterns in 07-anti-patterns.md are prohibited.
+```
+
+В `context` я указываю, что нужно прочитать перед созданием любого артефакта. В `rules` добавляю правила для отдельных этапов. Например, при подготовке дизайна нужно обратиться к архитектуре и ADR, а при написании спецификаций использовать Given/When/Then.
+
+Для разработки по SDD я использую следующую структуру:
+
+```text
+openspec/
+├── changes/
+├── context/
+│   ├── _raw/
+│   ├── ADR/
+│   │   ├── ADR-001-user-to-employee.md
+│   │   └── ADR-template.md
+│   ├── examples/
+│   │   └── examples.md
+│   ├── 00-start-here.md
+│   ├── 01-product-context.md
+│   ├── 02-domain-glossary.md
+│   ├── 03-architecture.md
+│   ├── 04-engineering-standards.md
+│   ├── 05-security-and-compliance.md
+│   ├── 06-testing-and-quality.md
+│   ├── 07-anti-patterns.md
+│   └── failure-log.md
+├── specs/
+└── config.yaml
+```
+
+На трёх местах остановлюсь подробнее:
+
+- `_raw/`. Сюда можно сложить схемы, документацию по проекту и выгрузить знания из головы на бумагу. Из этих материалов потом собирается остальной контекст.
+- `examples/`. Папка с примерами. Добавляйте плохие примеры тоже, только объясняйте, что именно в них не так и как нужно делать.
+- `failure-log.md`. Здесь записываются ошибки агента. Написал код, игнорируя стандарты? Сюда. Начал накатывать ненужные миграции? Тоже сюда. На основе лога можно дополнять остальные файлы, в том числе `examples/examples.md`.
+
+## Как я это заполняю и поддерживаю
+
+Сначала наполняю `_raw/`. Из этих материалов вместе с агентом собираю первую версию контекст-пака.
+
+Дальше работаю через `failure-log.md`. Если замечаю, что агент делает что-то не так, объясняю ему ошибку и прошу записать, что произошло и как нужно было поступить. Пока занимаемся задачей, такой короткой записи достаточно.
+
+После завершения работы прохожусь по логу и на его основе дополняю контекст-пак. Где-то нужно уточнить правило, где-то добавить антипаттерн или пример. Так замечания из одного чата попадают в контекст для следующей задачи.
+
+Необязательно сразу заводить столько файлов. Начните с того, что уже устали объяснять агенту, и дополняйте контекст по ходу работы.
+
+</div>

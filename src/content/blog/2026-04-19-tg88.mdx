@@ -1,8 +1,12 @@
 ---
 title: "Optimizing Claude Code"
+titleRu: "Оптимизация Claude Code"
 date: 2026-04-19
 blurb: "Part one covers the basics: clean sessions, selective MCP use, batched prompts, plan mode, token visibility, and active supervision."
+blurbRu: "В первой части разбираю базу: чистые сессии, выборочное использование MCP, пакетные промпты, plan mode, контроль токенов и активное наблюдение."
 ---
+
+<div class="en">
 
 Part 1. The basics.
 
@@ -27,3 +31,33 @@ Do not make any changes until you have 95% confidence in what you need to build.
 8. Think before pasting material into Claude. Does the model need all of it?
 
 9. Watch what Claude is doing. It can get stuck in a loop or head in the wrong direction. If you do not catch that early, it will burn through tokens.
+
+</div>
+
+<div class="ru">
+
+Часть 1. Базовый минимум.
+
+1. Используйте `/clear` для нового чата. Чаты лучше всего делить логически: новая фича, новая тема. Новое сообщение в старом чате дороже сообщения в новом.
+
+2. Отключите все MCP-серверы по умолчанию. MCP загружает описания всех инструментов в контекст. Подключайте только те серверы, которые нужны в текущем чате, через команду `/mcp`.
+
+3. Объединяйте связанные инструкции в один промпт. Например, если нужно сделать саммари, выделить ключевые мысли и отредактировать текст, попросите всё сразу, а не кормите модель частями. Если что-то пошло не так, отредактируйте сообщение и перезапустите промпт. Уточнения навсегда остаются в контексте, а перезапуск заменяет предыдущий ответ. Всё зависит от задачи. Иногда несколько сообщений дают лучший результат.
+
+4. Используйте plan mode перед крупной задачей. Можно добавить в `CLAUDE.md`:
+
+```
+Do not make any changes until you have 95% confidence in what you need to build. Ask me follow-up questions until you reach that confidence.
+```
+
+5. Используйте команды `/context` и `/cost`, если платите за использование. Первая показывает, что съедает контекст. Вторая показывает расход токенов и прогнозирует стоимость активной сессии.
+
+6. Настройте `/statusline`. Это строка под полем ввода, куда можно вывести, например, количество токенов, использованных в текущей сессии.
+
+7. Чаще смотрите дашборд в Claude Desktop или используйте команду `/usage`.
+
+8. Вдумчиво подходите к тому, что вставляете в Claude. Всё ли из этого действительно нужно модели?
+
+9. Следите за тем, что делает Claude. Он может застрять в цикле или уйти не туда. Если вовремя этого не заметить, он потратит ваши токены.
+
+</div>
