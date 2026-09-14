@@ -7,28 +7,28 @@ const codeLines = [
   */
   { c: 'bracket', t: '&lt;', next: [{ c: 'tag', t: 'section' }, { c: 'bracket', t: ' ' }, { c: 'attr', t: 'class' }, { c: 'bracket', t: '=' }, { c: 'string', t: '"about"' }, { c: 'bracket', t: '&gt;' }] },
   { c: 'bracket', t: '  &lt;', next: [{ c: 'tag', t: 'header' }, { c: 'bracket', t: '&gt;' }] },
-  { c: 'bracket', t: '    &lt;', next: [{ c: 'tag', t: 'h1' }, { c: 'bracket', t: '&gt;' }, { c: 'text', t: 'kamil' }, { c: 'bracket', t: '&lt;/' }, { c: 'tag', t: 'h1' }, { c: 'bracket', t: '&gt;' }] },
+  { c: 'bracket', t: '    &lt;', next: [{ c: 'tag', t: 'h1' }, { c: 'bracket', t: '&gt;' }, { c: 'text', t: 'kamil ayupov' }, { c: 'bracket', t: '&lt;/' }, { c: 'tag', t: 'h1' }, { c: 'bracket', t: '&gt;' }] },
   { c: 'bracket', t: '    &lt;', next: [{ c: 'tag', t: 'p' }, { c: 'bracket', t: ' ' }, { c: 'attr', t: 'class' }, { c: 'bracket', t: '=' }, { c: 'string', t: '"role"' }, { c: 'bracket', t: '&gt;' }] },
-  { c: 'text', t: '      python backend engineer' },
+  { c: 'text', t: '      ai engineer' },
   { c: 'bracket', t: '    &lt;/', next: [{ c: 'tag', t: 'p' }, { c: 'bracket', t: '&gt;' }] },
   { c: 'bracket', t: '  &lt;/', next: [{ c: 'tag', t: 'header' }, { c: 'bracket', t: '&gt;' }] },
   { c: '', t: '' },
   { c: 'bracket', t: '  &lt;', next: [{ c: 'tag', t: 'p' }, { c: 'bracket', t: ' ' }, { c: 'attr', t: 'class' }, { c: 'bracket', t: '=' }, { c: 'string', t: '"bio"' }, { c: 'bracket', t: '&gt;' }] },
-  { c: 'text', t: '    i build async services,' },
-  { c: 'text', t: '    etl pipelines, and' },
-  { c: 'text', t: '    the occasional cli.' },
+  { c: 'text', t: '    5 years building production python systems' },
+  { c: 'text', t: '    and llm-powered applications for enterprise platforms.' },
+  { c: 'text', t: '    portugal · eu remote · b2b contractor' },
   { c: 'bracket', t: '  &lt;/', next: [{ c: 'tag', t: 'p' }, { c: 'bracket', t: '&gt;' }] },
   { c: '', t: '' },
   { c: 'bracket', t: '  &lt;', next: [{ c: 'tag', t: 'div' }, { c: 'bracket', t: ' ' }, { c: 'attr', t: 'class' }, { c: 'bracket', t: '=' }, { c: 'string', t: '"stack"' }, { c: 'bracket', t: '&gt;' }] },
-  { c: 'comment', t: '    &lt;!-- python asyncio --&gt;' },
-  { c: 'comment', t: '    &lt;!-- fastapi postgres --&gt;' },
-  { c: 'comment', t: '    &lt;!-- kafka docker k8s --&gt;' },
+  { c: 'comment', t: '    &lt;!-- openai langgraph mcp rag --&gt;' },
+  { c: 'comment', t: '    &lt;!-- python fastapi django postgres --&gt;' },
+  { c: 'comment', t: '    &lt;!-- kafka redis docker kubernetes --&gt;' },
   { c: 'bracket', t: '  &lt;/', next: [{ c: 'tag', t: 'div' }, { c: 'bracket', t: '&gt;' }] },
   { c: '', t: '' },
   { c: 'bracket', t: '  &lt;', next: [{ c: 'tag', t: 'ul' }, { c: 'bracket', t: ' ' }, { c: 'attr', t: 'class' }, { c: 'bracket', t: '=' }, { c: 'string', t: '"contact"' }, { c: 'bracket', t: '&gt;' }] },
   { c: 'text', t: '    &lt;li&gt;&gt; github.com/rmirsh&lt;/li&gt;' },
   { c: 'text', t: '    &lt;li&gt;&gt; ayupovkamil@gmail.com&lt;/li&gt;' },
-  { c: 'text', t: '    &lt;li&gt;&gt; t.me/volk_till_i_die&lt;/li&gt;' },
+  { c: 'text', t: '    &lt;li&gt;&gt; linkedin.com/in/kamil-ayupov-79261a289&lt;/li&gt;' },
   { c: 'bracket', t: '  &lt;/', next: [{ c: 'tag', t: 'ul' }, { c: 'bracket', t: '&gt;' }] },
   { c: 'bracket', t: '&lt;/', next: [{ c: 'tag', t: 'section' }, { c: 'bracket', t: '&gt;' }] },
 ];
@@ -49,12 +49,18 @@ function renderLine(line: Line): string {
 }
 
 const stack = [
-  ['python', 'asyncio', 'fastapi', 'django'],
-  ['postgres', 'clickhouse', 'kafka', 'redis'],
-  ['docker', 'k8s', 'airflow', 'celery'],
+  ['openai api', 'langgraph', 'langchain', 'mcp', 'rag', 'pgvector', 'deepeval'],
+  ['python', 'fastapi', 'django', 'pydantic', 'sqlalchemy', 'postgresql'],
+  ['kafka', 'rabbitmq', 'redis', 'celery', 'airflow'],
+  ['docker', 'kubernetes', 'helm', 'pytest', 'opentelemetry'],
 ];
 ---
-<IdeLayout title="kamil" section="about" currentPath="/">
+<IdeLayout
+  title="Kamil Ayupov · AI Engineer"
+  section="about"
+  currentPath="/"
+  description="Kamil Ayupov is an AI Engineer with 5 years of experience building production Python systems, LLM applications, RAG pipelines, and AI agents."
+>
   <Fragment slot="code">
     {codeLines.map((line, i) => (
       <div class="code-line">
@@ -65,17 +71,19 @@ const stack = [
   </Fragment>
 
   <Fragment slot="content">
-    <div class="display-text">kamil<span class="cursor"></span></div>
+    <div class="display-text">kamil ayupov<span class="cursor"></span></div>
 
     <p class="about-role">
-      <span class="en">python backend engineer</span>
-      <span class="ru">python backend разработчик</span>
+      <span class="en">ai engineer · 5 years of software engineering experience</span>
+      <span class="ru">ai-инженер · 5 лет в разработке программного обеспечения</span>
     </p>
     <p class="about-bio">
-      <span class="en">i build async services, etl pipelines, and the occasional cli.
-      based in moscow. currently studying cs and writing a lot of python.</span>
-      <span class="ru">строю асинхронные сервисы, etl-пайплайны и иногда cli-инструменты.
-      нахожусь в москве. изучаю cs и пишу много python.</span>
+      <span class="en">i build production python systems and llm-powered applications. my work covers
+      backend engineering, rag, ai agents, tool calling, evaluation, and ai integration for enterprise platforms.
+      based in portugal and available for eu-remote b2b contracts.</span>
+      <span class="ru">разрабатываю production-системы на python и приложения на базе llm. занимаюсь
+      backend-разработкой, rag, ai-агентами, вызовом инструментов, оценкой качества и интеграцией ai
+      в корпоративные платформы. живу в португалии и работаю удалённо по b2b-контрактам в ес.</span>
     </p>
 
     <div class="section-label">
@@ -94,7 +102,7 @@ const stack = [
       <ul class="contact-list">
         <li><a href="https://github.com/rmirsh" target="_blank" rel="noopener">&gt; github.com/rmirsh</a></li>
         <li><a href="mailto:ayupovkamil@gmail.com">&gt; ayupovkamil@gmail.com</a></li>
-        <li><a href="https://t.me/volk_till_i_die" target="_blank" rel="noopener">&gt; t.me/volk_till_i_die</a></li>
+        <li><a href="https://www.linkedin.com/in/kamil-ayupov-79261a289/" target="_blank" rel="noopener">&gt; linkedin.com/in/kamil-ayupov-79261a289</a></li>
       </ul>
     </div>
   </Fragment>
