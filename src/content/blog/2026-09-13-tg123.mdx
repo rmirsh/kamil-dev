@@ -1,20 +1,16 @@
 ---
-title: "Context-pack: как сохранить знания о проекте между сессиями"
+title: "Context packs: preserving project knowledge across sessions"
 date: 2026-09-13
-blurb: "В продолжение поста про SDD.
-
-Представь, ты пишешь проект с кодинг-агентом. Объясняешь ему архитектуру, что где лежит, как запускать тесты, как у вас принято их"
-tgUrl: "https://t.me/cyberdeedsdonedirtcheap/123"
+blurb: "A context pack records the architecture, terminology, standards, constraints, examples, and past agent failures that should survive between coding sessions."
 ---
 
-В продолжение поста про SDD.
+This follows my post about spec-driven development.
 
-Представь, ты пишешь проект с кодинг-агентом. Объясняешь ему архитектуру, что где лежит, как запускать тесты, как у вас принято их писать, какие данные не должны оказаться в логах. Вы разобрались, почему вот этот модуль лучше не трогать и почему пользователь у вас называется сотрудником. Потом открываешь новую сессию, и всё по новой.
+Imagine building a project with a coding agent. You explain the architecture, where everything lives, how to run the tests, how your team writes them, and which data must never appear in logs. Together you work out why one module should stay untouched and why the domain calls a user an employee. Then you open a new session and start over.
 
-Чтобы не объяснять всё заново, я собрал контекст-пак. Это файлы со знаниями о проекте, которые агенту нужно учитывать в работе. В моём OpenSpec он привязан к флоу через config.yaml. Вот сокращённый фрагмент моего конфига:
+I built a context pack so I would not have to repeat all of that. It is a set of files containing project knowledge that the agent must account for while working. In my OpenSpec setup, `config.yaml` connects it to the workflow. Here is a shortened version:
 
 ```yaml
-
 schema: spec-driven
 
 context: |
@@ -40,15 +36,13 @@ rules:
     - Follow invariants in 03-architecture.md and relevant ADRs in context/ADR/.
   tasks:
     - Do not refactor outside the task. Patterns in 07-anti-patterns.md are prohibited.
-
 ```
 
-В context я указываю, что нужно прочитать перед созданием любого артефакта. В rules добавляю правила для отдельных этапов. Например, при подготовке дизайна нужно обратиться к архитектуре и ADR, а при написании спецификаций использовать Given/When/Then.
+The `context` section lists what the agent must read before creating an artifact. The `rules` section adds instructions for individual stages. For example, the design stage must consult the architecture notes and ADRs, while specifications must use Given/When/Then.
 
-Для разработки по SDD я использую следующую структуру:
+I use this structure for SDD:
 
 ```text
-
 openspec/
 ├── changes/
 ├── context/
@@ -69,21 +63,20 @@ openspec/
 │   └── failure-log.md
 ├── specs/
 └── config.yaml
-
 ```
 
-На трёх местах остановлюсь подробнее:
+Three parts deserve a closer look:
 
-- _raw/. Сюда можно сложить схемы, документацию по проекту, выгрузить знания из головы на "бумагу". Из этих материалов потом собираем контекст.
-- examples/. Папка с примерами. Добавляйте плохие примеры тоже, только объясняйте, что именно в них не так и как нужно делать.
-- failure-log.md. Здесь записываются фейлы агента. Написал код, игнорируя стандарты? Сюда. Начал накатывать ненужные миграции? Тоже сюда. Отсюда можно дополнять остальные файлы, в том числе examples/examples.md.
+- `_raw/` holds schemas, project documentation, and knowledge dumped from your head onto the page. The rest of the context pack is distilled from these materials.
+- `examples/` holds examples. Include bad ones too, but explain what is wrong with them and what the correct version should do.
+- `failure-log.md` records agent mistakes. Did it ignore the coding standards? Add it. Did it start creating unnecessary migrations? Add that too. You can use the log to improve the other files, including `examples/examples.md`.
 
-Как я это заполняю и поддерживаю
+## How I fill and maintain it
 
-Сначала наполняю _raw/. Из этих материалов вместе с агентом собираем первичную структуру контекст-пака и наполняем файлы.
+I start by filling `_raw/`. Then I work with the agent to turn those materials into the first version of the context pack.
 
-Дальше работаю через failure-log.md. Если во время работы замечаю, что агент делает что-то не так, объясняю ему ошибку и прошу записать её в лог. Пока занимаемся задачей, достаточно зафиксировать, что пошло не так и как должно быть.
+After that, I use `failure-log.md`. When the agent does something wrong, I explain the mistake and ask it to record what happened and what it should have done instead. During the task, that short record is enough.
 
-После завершения работы прохожусь по логу и на его основе дополняю файлы контекст-пака. Где-то нужно уточнить правило, где-то добавить антипаттерн или пример. Так замечания из чата попадают в контекст для следующих задач.
+Once the work is done, I review the log and update the context pack. Sometimes a rule needs clarification. Sometimes I add an anti-pattern or example. That is how feedback from one conversation becomes context for the next task.
 
-Необязательно сразу заводить столько файлов. Начни с того, что уже устал объяснять агенту и дополняй контекст по ходу работы.
+You do not need this many files on day one. Start with the things you are tired of explaining to the agent, then add context as you work.

@@ -8,8 +8,15 @@ interface Props {
   section: string;
   currentPath: string;
   description?: string;
+  codeInteractive?: boolean;
 }
-const { title, section, currentPath, description = 'Kamil Ayupov · AI Engineer' } = Astro.props;
+const {
+  title,
+  section,
+  currentPath,
+  description = 'Kamil Ayupov · AI Engineer',
+  codeInteractive = false,
+} = Astro.props;
 
 // ASCII art background — diagonal tile of editor chars
 const CHARS = ['/', '-', '*', '+', '=', '\\'];
@@ -43,7 +50,7 @@ for (let r = 0; r < 1000; r++) {
   <div class="ide-wrap">
     <TabBar currentPath={currentPath} />
     <div class="split">
-      <div class="code-panel" aria-hidden="true">
+      <div class="code-panel" aria-hidden={codeInteractive ? undefined : 'true'}>
         <slot name="code" />
       </div>
       <div class="split-divider"></div>

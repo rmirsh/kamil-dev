@@ -1,32 +1,29 @@
 ---
-title: "Spec Driven Development"
+title: "Spec-driven development"
 date: 2026-07-12
-blurb: "Подход, при котором ты больше не пишешь код (as intended but not always true). А всю реализацию на себя берёт нейруха.
-
-При таком подходе центральным артефактом"
-tgUrl: "https://t.me/cyberdeedsdonedirtcheap/114"
+blurb: "In spec-driven development, the specification becomes the source of truth and the agent handles implementation. The hard part is making requirements precise enough to test."
 ---
 
-Подход, при котором ты больше не пишешь код (as intended but not always true). А всю реализацию на себя берёт нейруха.
+Spec-driven development is an approach where you stop writing most of the code yourself, at least in theory, and an AI handles the implementation.
 
-При таком подходе центральным артефактом твоего проекта становится спека (не путать с документацией). Чтобы поправить что-то в коде, тебе нужно править спеку, и только потом твой код поправит иишка.
+The specification becomes the central artifact in the project. To change the code, you first change the spec. Then the AI updates the implementation.
 
-Разработка теперь превращается из code-first в spec-first. При любых расхождениях спека (так называемый source of truth) считается правильной. Поняли, да? Теперь не документацию под проект правим, а проект под документацию.
+Development shifts from code-first to spec-first. If the code and specification disagree, the specification is the source of truth. Instead of updating the documentation to match the project, you update the project to match the documentation.
 
-Поэтому теперь мы все системные аналитики, ведь чем лучше написана спека, тем лучше ваш код.
+That turns all of us into systems analysts. The better the spec, the better the code.
 
-Уже триста раз написал «спека», я уже потерял смысл этого слова. Так а что я имею в виду под словом «спека»?
+I have written "spec" so many times that the word has started to lose its meaning. So what do I mean by it?
 
-Это не так уж сложно, и вы, скорее всего, уже использовали этот подход, потому что план, генерируемый в план-моде, тоже считается спекой (правда, нигде не персистится, и после реализации ты и твой айай благополучно забываете о ней). В SDD спека должна где-то персиститься, поэтому появляются такие артефакты как PRD, issues, техзадание. md, roadmap. md и прочие. Вариаций на самом деле много, если вы не работаете по SDD-фреймворкам, а делаете всё сами.
+It is not complicated, and you have probably used the approach already. A plan generated in plan mode is also a specification. The problem is that it usually is not saved anywhere, so after implementation both you and the AI forget it. In SDD, the spec persists. It can live in a PRD, issue, technical brief, `roadmap.md`, or another project artifact. There are many workable formats if you are not using an SDD framework.
 
-Спека может включать не только ТЗ и промпты для реализации, туда так же можно положить ваши стайлгайды, бест-практисы.
+A spec can include more than requirements and implementation prompts. It can also contain style guides and engineering practices.
 
-Зачем оно надо, я и так руками накодю быстренько?
+## Why bother when I can code it quickly myself?
 
-Разница с обычным ТЗ не в содержании, а в том, кто его исполняет. Человек прощал нечёткие формулировки и уточнял на месте. Агент молча додумывает пробел по-своему — и расхождение всплывает только на селф-ревью или тестах.
+The difference from a traditional brief is not its content. It is who executes it. A person forgives vague wording and asks questions as they work. An agent silently fills each gap with its own assumption. You often discover the mismatch only during self-review or testing.
 
-Если одна функция, то да, вполне окей написать руками. Но когда дело касается фич со сложной бизнес-логикой, тебе нужно сначала написать тесты, понять критерии приёмки — этим и будет являться guardrail для агентов.
+If the task is one function, writing it yourself is perfectly reasonable. For a feature with complex business logic, you need acceptance criteria and tests first. Those become guardrails for the agents.
 
-Можно one-shot'ить задачи, не спорю, но это не гарантирует соответствие требованиям.
+You can one-shot tasks. It just does not guarantee that the result will match the requirements.
 
-Кстати, знаете какая самая детальная спека? Код
+And what is the most detailed specification of all? The code.

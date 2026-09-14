@@ -1,35 +1,29 @@
 ---
-title: "Оптимизация Claude Code"
+title: "Optimizing Claude Code"
 date: 2026-04-19
-blurb: "Часть 1. Базовый минимум
-
-1. Использование /clear для нового чата, чаты лучше всего делить логически: новая фича, новая тема. Новое сообщение в старом чате доро"
-tgUrl: "https://t.me/cyberdeedsdonedirtcheap/88"
+blurb: "Part one covers the basics: clean sessions, selective MCP use, batched prompts, plan mode, token visibility, and active supervision."
 ---
 
-Часть 1. Базовый минимум
+Part 1. The basics.
 
-1. Использование /clear для нового чата, чаты лучше всего делить логически: новая фича, новая тема. Новое сообщение в старом чате дороже нового в новом чате.
+1. Use `/clear` when you start a new conversation. Split chats by feature or topic. Sending a new message in a long conversation costs more than sending it in a fresh one.
 
-2. Отключить все МСП сервера. Потому что МСП грузят все описания инструментов в контекст. Использовать только те сервера которые нужны в этом чате, команда /mcp.
+2. Disable MCP servers by default. MCP loads every tool description into the context. Enable only the servers needed for the current conversation with `/mcp`.
 
-3. Батчинг промптов. Группировать все что можно с группировать в один промпт, к примеру, инструкция: саммаризируй - выдели ключевые мысли - отредактируй, запихиваем все в один промпт и не кормим кусками. Если что-то пошло не так, переписываем сообщение и перезапускаем промпт. Такие фоллоу-апы навсегда остаются в памяти, а перезапуск промпта заменяет то что было. Также зависит от контекста, когда несколько сообщений сгенерят лучше аутпут, надо смотреть.
+3. Batch related instructions. If you need a summary, key points, and an edit, ask for all three in one prompt instead of feeding the model separate pieces. If the result goes wrong, edit the original message and rerun it. Follow-up corrections stay in the context, while rerunning replaces the previous attempt. This still depends on the task. Sometimes several turns produce a better result.
 
-4. Использование план мода перед крупной таской. Можно добавить к CLAUDE.md:
-```
-
-Do not make any changes until you have 95% confidence in what you need to build. Ask me follow-up questions until you reach that confidence
+4. Use plan mode before a large task. You can add this to `CLAUDE.md`:
 
 ```
+Do not make any changes until you have 95% confidence in what you need to build. Ask me follow-up questions until you reach that confidence.
+```
 
-5. Использование команд /context, /cost (если у вас не подписочная система). Первая показывает, что сейчас съедает твои токены. Вторая активное использование токенов и прогнозирует сколько будет потрачено в активной сессии.
+5. Use `/context` and `/cost` if you pay by usage. The first shows what is consuming the context window. The second shows current token use and estimates the session cost.
 
-6. Сконфигурировать /statusline. Статус бар под окном ввода в чате, в который можно запихнуть например сколько токенов использовано было в текущей сессии.
+6. Configure `/statusline`. It is the bar below the chat input, and it can show information such as tokens used in the current session.
 
-7. Чаще смотреть дашборд в Claude Desktop. Или использовать команду /usage
+7. Check the dashboard in Claude Desktop, or use `/usage`.
 
-8. Подходить с вставке чего либо в клод с умом. Все ли нужно клоду из того что вставили надо знать?
+8. Think before pasting material into Claude. Does the model need all of it?
 
-9. Активно смотреть что делает Клод. Он может застревать в цикле, может пойти вообще не туда, но если это вовремя не заметить это съест ваши токены.
-
-Если было полезно ставьте 🔥, так я пойму что нужна следующая часть 😉
+9. Watch what Claude is doing. It can get stuck in a loop or head in the wrong direction. If you do not catch that early, it will burn through tokens.
