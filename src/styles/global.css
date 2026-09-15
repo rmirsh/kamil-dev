@@ -68,7 +68,7 @@
   --tab-h: 35px;
   --gutter-w: 48px;
   --statusbar-h: 22px;
-  --sidebar-w: 390px;
+  --sidebar-w: clamp(280px, 26vw, 390px);
 
   --r-sm: 2px;
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
@@ -210,18 +210,14 @@ a { color: inherit; text-decoration: none; }
   background: var(--bg-0);
 }
 
-/* Grid stacking: ascii-bg and content-inner share the same cell.
-   Row height = content-inner natural height (align-self:start).
-   ascii-bg stretches to fill that height (align-self:stretch). */
 .content-wrapper {
-  display: grid;
-  grid-template-columns: 1fr;
+  position: relative;
   min-height: 100%;
 }
 
 .ascii-bg {
-  grid-area: 1 / 1;
-  align-self: stretch;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
   pointer-events: none;
   user-select: none;
@@ -235,8 +231,6 @@ a { color: inherit; text-decoration: none; }
 }
 
 .content-inner {
-  grid-area: 1 / 1;
-  align-self: start;
   position: relative;
   z-index: 1;
   padding: var(--s-7) var(--s-7) var(--s-10);

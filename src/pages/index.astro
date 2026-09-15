@@ -29,6 +29,7 @@ const codeLines = [
   { c: 'text', t: '    &lt;li&gt;&gt; github.com/rmirsh&lt;/li&gt;' },
   { c: 'text', t: '    &lt;li&gt;&gt; ayupovkamil@gmail.com&lt;/li&gt;' },
   { c: 'text', t: '    &lt;li&gt;&gt; linkedin.com/in/kamil-ayupov-79261a289&lt;/li&gt;' },
+  { c: 'text', t: '    &lt;li&gt;&gt; download cv.pdf&lt;/li&gt;' },
   { c: 'bracket', t: '  &lt;/', next: [{ c: 'tag', t: 'ul' }, { c: 'bracket', t: '&gt;' }] },
   { c: 'bracket', t: '&lt;/', next: [{ c: 'tag', t: 'section' }, { c: 'bracket', t: '&gt;' }] },
 ];
@@ -103,6 +104,11 @@ const stack = [
         <li><a href="https://github.com/rmirsh" target="_blank" rel="noopener">&gt; github.com/rmirsh</a></li>
         <li><a href="mailto:ayupovkamil@gmail.com">&gt; ayupovkamil@gmail.com</a></li>
         <li><a href="https://www.linkedin.com/in/kamil-ayupov-79261a289/" target="_blank" rel="noopener">&gt; linkedin.com/in/kamil-ayupov-79261a289</a></li>
+        <li>
+          <a href="/Kamil-Ayupov-CV.pdf" download>
+            &gt; <span class="en">download cv.pdf</span><span class="ru">скачать cv.pdf</span>
+          </a>
+        </li>
       </ul>
     </div>
   </Fragment>
