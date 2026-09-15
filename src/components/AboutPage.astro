@@ -19,18 +19,18 @@ const codeLines = [
   { c: 'text', t: '    portugal · eu remote · b2b contractor' },
   { c: 'bracket', t: '  &lt;/', next: [{ c: 'tag', t: 'p' }, { c: 'bracket', t: '&gt;' }] },
   { c: '', t: '' },
-  { c: 'bracket', t: '  &lt;', next: [{ c: 'tag', t: 'div' }, { c: 'bracket', t: ' ' }, { c: 'attr', t: 'class' }, { c: 'bracket', t: '=' }, { c: 'string', t: '"stack"' }, { c: 'bracket', t: '&gt;' }] },
-  { c: 'comment', t: '    &lt;!-- openai langgraph mcp rag --&gt;' },
-  { c: 'comment', t: '    &lt;!-- python fastapi django postgres --&gt;' },
-  { c: 'comment', t: '    &lt;!-- kafka redis docker kubernetes --&gt;' },
-  { c: 'bracket', t: '  &lt;/', next: [{ c: 'tag', t: 'div' }, { c: 'bracket', t: '&gt;' }] },
-  { c: '', t: '' },
   { c: 'bracket', t: '  &lt;', next: [{ c: 'tag', t: 'ul' }, { c: 'bracket', t: ' ' }, { c: 'attr', t: 'class' }, { c: 'bracket', t: '=' }, { c: 'string', t: '"contact"' }, { c: 'bracket', t: '&gt;' }] },
   { c: 'text', t: '    &lt;li&gt;&gt; github.com/rmirsh&lt;/li&gt;' },
   { c: 'text', t: '    &lt;li&gt;&gt; ayupovkamil@gmail.com&lt;/li&gt;' },
   { c: 'text', t: '    &lt;li&gt;&gt; linkedin.com/in/kamil-ayupov-79261a289&lt;/li&gt;' },
   { c: 'text', t: '    &lt;li&gt;&gt; download cv.pdf&lt;/li&gt;' },
   { c: 'bracket', t: '  &lt;/', next: [{ c: 'tag', t: 'ul' }, { c: 'bracket', t: '&gt;' }] },
+  { c: '', t: '' },
+  { c: 'bracket', t: '  &lt;', next: [{ c: 'tag', t: 'div' }, { c: 'bracket', t: ' ' }, { c: 'attr', t: 'class' }, { c: 'bracket', t: '=' }, { c: 'string', t: '"stack"' }, { c: 'bracket', t: '&gt;' }] },
+  { c: 'comment', t: '    &lt;!-- openai langgraph mcp rag --&gt;' },
+  { c: 'comment', t: '    &lt;!-- python fastapi django postgres --&gt;' },
+  { c: 'comment', t: '    &lt;!-- kafka redis docker kubernetes --&gt;' },
+  { c: 'bracket', t: '  &lt;/', next: [{ c: 'tag', t: 'div' }, { c: 'bracket', t: '&gt;' }] },
   { c: 'bracket', t: '&lt;/', next: [{ c: 'tag', t: 'section' }, { c: 'bracket', t: '&gt;' }] },
 ];
 
@@ -66,7 +66,7 @@ const { currentPath } = Astro.props;
   title="Kamil Ayupov · AI Engineer"
   section="about"
   currentPath={currentPath}
-  sectionHref="/about"
+  sectionHref="/"
   description="Kamil Ayupov is an AI Engineer with 5 years of experience building production Python systems, LLM applications, RAG pipelines, and AI agents."
 >
   <Fragment slot="code">
@@ -94,10 +94,24 @@ const { currentPath } = Astro.props;
       в корпоративные платформы. живу в португалии и работаю удалённо по b2b-контрактам в ес.</span>
     </p>
 
-    <a class="cv-download" href="/Kamil-Ayupov-CV.pdf" download>
-      <span aria-hidden="true">↓</span>
-      <span class="en">download cv.pdf</span><span class="ru">скачать cv.pdf</span>
-    </a>
+    <nav class="profile-actions" aria-label="contact and cv">
+      <a class="profile-action" href="https://github.com/rmirsh" target="_blank" rel="noopener" title="github.com/rmirsh">
+        <span class="profile-action-icon" aria-hidden="true">gh</span>
+        <span>github</span>
+      </a>
+      <a class="profile-action" href="mailto:ayupovkamil@gmail.com" title="ayupovkamil@gmail.com">
+        <span class="profile-action-icon" aria-hidden="true">@</span>
+        <span class="en">email</span><span class="ru">почта</span>
+      </a>
+      <a class="profile-action" href="https://www.linkedin.com/in/kamil-ayupov-79261a289/" target="_blank" rel="noopener" title="linkedin.com/in/kamil-ayupov-79261a289">
+        <span class="profile-action-icon" aria-hidden="true">in</span>
+        <span>linkedin</span>
+      </a>
+      <a class="profile-action primary" href="/Kamil-Ayupov-CV.pdf" download>
+        <span class="profile-action-icon" aria-hidden="true">↓</span>
+        <span class="en">download cv</span><span class="ru">скачать cv</span>
+      </a>
+    </nav>
 
     <div class="section-label">
       <span class="en">stack</span><span class="ru">стек</span>
@@ -108,15 +122,5 @@ const { currentPath } = Astro.props;
       </div>
     ))}
 
-    <div style="margin-top: var(--s-6)">
-      <div class="section-label">
-        <span class="en">contact</span><span class="ru">контакты</span>
-      </div>
-      <ul class="contact-list">
-        <li><a href="https://github.com/rmirsh" target="_blank" rel="noopener">&gt; github.com/rmirsh</a></li>
-        <li><a href="mailto:ayupovkamil@gmail.com">&gt; ayupovkamil@gmail.com</a></li>
-        <li><a href="https://www.linkedin.com/in/kamil-ayupov-79261a289/" target="_blank" rel="noopener">&gt; linkedin.com/in/kamil-ayupov-79261a289</a></li>
-      </ul>
-    </div>
   </Fragment>
 </IdeLayout>
