@@ -2,14 +2,21 @@
 interface Props {
   section: string;
   sectionRu?: string;
+  sectionHref?: string;
 }
-const { section, sectionRu } = Astro.props;
+const { section, sectionRu, sectionHref } = Astro.props;
 ---
 <div class="status-bar" role="status" aria-label="editor status">
   <span>● main</span>
   <span>UTF-8</span>
-  <span style="margin-left: auto">
-    {sectionRu ? (
+  <span class="status-section">
+    {sectionHref ? (
+      <a href={sectionHref}>
+        {sectionRu ? (
+          <><span class="en">{section}</span><span class="ru">{sectionRu}</span></>
+        ) : section}
+      </a>
+    ) : sectionRu ? (
       <><span class="en">{section}</span><span class="ru">{sectionRu}</span></>
     ) : section}
   </span>
