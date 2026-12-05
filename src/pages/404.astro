@@ -1,24 +1,11 @@
 ---
 import IdeLayout from '../layouts/IdeLayout.astro';
+import CodePanel from '../components/CodePanel.astro';
+import { notFoundCodeLines } from '../data/code-samples';
 ---
 <IdeLayout title="404" section="not found" currentPath="">
   <Fragment slot="code">
-    <div class="code-line">
-      <span class="line-num">1</span>
-      <span class="code-content syn-comment">&lt;!-- 404.astro --&gt;</span>
-    </div>
-    <div class="code-line">
-      <span class="line-num">2</span>
-      <span class="code-content"></span>
-    </div>
-    <div class="code-line">
-      <span class="line-num">3</span>
-      <span class="code-content syn-comment">&lt;!-- file not found --&gt;</span>
-    </div>
-    <div class="code-line">
-      <span class="line-num">4</span>
-      <span class="code-content syn-comment">&lt;!-- errno: ENOENT --&gt;</span>
-    </div>
+    <CodePanel lines={notFoundCodeLines} />
   </Fragment>
 
   <Fragment slot="content">

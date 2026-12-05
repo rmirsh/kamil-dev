@@ -1,6 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import IdeLayout from '../../layouts/IdeLayout.astro';
+import CodePanel from '../../components/CodePanel.astro';
+import { createPostCodeLines } from '../../data/code-samples';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
@@ -15,22 +17,7 @@ const { Content } = await post.render();
 
 const dateStr = post.data.date.toISOString().slice(0, 10);
 const tags = post.data.tags ?? [];
-
-const codeLines = [
-  { html: '<span class="syn-comment">---</span>' },
-  { html: `<span class="syn-attr">title</span><span class="syn-bracket">:</span> <span class="syn-string en">"${post.data.title}"</span><span class="syn-string ru">"${post.data.titleRu ?? post.data.title}"</span>` },
-  { html: `<span class="syn-attr">date</span><span class="syn-bracket">:</span>  <span class="syn-string">${dateStr}</span>` },
-  { html: `<span class="syn-attr">blurb</span><span class="syn-bracket">:</span> <span class="syn-string en">"${post.data.blurb}"</span><span class="syn-string ru">"${post.data.blurbRu ?? post.data.blurb}"</span>` },
-  ...(tags.length > 0 ? [
-    { html: '<span class="syn-attr">tags</span><span class="syn-bracket">:</span>' },
-    ...tags.map(t => ({ html: `  <span class="syn-bracket">-</span> <span class="syn-string">${t}</span>` })),
-  ] : []),
-  { html: '<span class="syn-comment">---</span>' },
-  { html: '' },
-  { html: `<span class="syn-text en"># ${post.data.title}</span><span class="syn-text ru"># ${post.data.titleRu ?? post.data.title}</span>` },
-  { html: '' },
-  { html: '<span class="syn-comment">// content follows</span>' },
-];
+const codeLines = createPostCodeLines({ slug: post.slug, ...post.data });
 ---
 <IdeLayout
   title={post.data.title}
@@ -42,12 +29,7 @@ const codeLines = [
   descriptionRu={post.data.blurbRu}
 >
   <Fragment slot="code">
-    {codeLines.map((line, i) => (
-      <div class="code-line">
-        <span class="line-num">{i + 1}</span>
-        <span class="code-content" set:html={line.html} />
-      </div>
-    ))}
+    <CodePanel lines={codeLines} />
   </Fragment>
 
   <Fragment slot="content">

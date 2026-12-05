@@ -1,6 +1,8 @@
 ---
 import IdeLayout from '../layouts/IdeLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import CodePanel from '../components/CodePanel.astro';
+import { projectsCodeLines } from '../data/code-samples';
 
 interface GHRepo {
   name: string;
@@ -43,38 +45,10 @@ try {
 } catch {
   fetchError = true;
 }
-
-const codeLines = [
-/*
-  { html: '<span class="syn-comment">&lt;!-- projects.astro --&gt;</span>' },
-  { html: '' },
-  { html: '<span class="syn-comment">&lt;!--</span>' },
-  { html: `<span class="syn-comment">  fetching repos from</span>` },
-  { html: `<span class="syn-comment">  github.com/${GITHUB_USER}</span>` },
-  { html: '<span class="syn-comment">  at build time</span>' },
-  { html: '<span class="syn-comment">--&gt;</span>' },
-  { html: '' },
-  */
-  { html: '<span class="syn-bracket">&lt;</span><span class="syn-tag">section</span> <span class="syn-attr">class</span><span class="syn-bracket">=</span><span class="syn-string">"projects"</span><span class="syn-bracket">&gt;</span>' },
-  { html: '  <span class="syn-bracket">&lt;</span><span class="syn-tag">ul</span> <span class="syn-attr">class</span><span class="syn-bracket">=</span><span class="syn-string">"repo-list"</span><span class="syn-bracket">&gt;</span>' },
-  { html: '    <span class="syn-bracket">&lt;</span><span class="syn-tag">li</span><span class="syn-bracket">&gt;</span>' },
-  { html: '      <span class="syn-bracket">&lt;</span><span class="syn-tag">a</span> <span class="syn-attr">href</span><span class="syn-bracket">=</span><span class="syn-string">"..."</span><span class="syn-bracket">&gt;</span>' },
-  { html: '        <span class="syn-text">repo-name</span>' },
-  { html: '      <span class="syn-bracket">&lt;/</span><span class="syn-tag">a</span><span class="syn-bracket">&gt;</span>' },
-  { html: '    <span class="syn-bracket">&lt;/</span><span class="syn-tag">li</span><span class="syn-bracket">&gt;</span>' },
-  { html: '    <span class="syn-comment">&lt;!-- ... --&gt;</span>' },
-  { html: '  <span class="syn-bracket">&lt;/</span><span class="syn-tag">ul</span><span class="syn-bracket">&gt;</span>' },
-  { html: '<span class="syn-bracket">&lt;/</span><span class="syn-tag">section</span><span class="syn-bracket">&gt;</span>' },
-];
 ---
 <IdeLayout title="projects" section="projects" currentPath="/projects">
   <Fragment slot="code">
-    {codeLines.map((line, i) => (
-      <div class="code-line">
-        <span class="line-num">{i + 1}</span>
-        <span class="code-content" set:html={line.html} />
-      </div>
-    ))}
+    <CodePanel lines={projectsCodeLines} />
   </Fragment>
 
   <Fragment slot="content">
