@@ -87,28 +87,70 @@ export const stackGroups: StackGroup[] = [
 ];
 
 const text = (value: string, syntax: CodeToken['syntax'] = 'text'): CodeToken => ({ text: value, syntax });
-const line = (id: string, value: string, target?: string): CodeLine => ({
+const line = (id: string, value: string | CodeToken[], target?: string): CodeLine => ({
   id,
   target,
-  tokens: [text(value, value.startsWith('//') ? 'comment' : 'text')],
+  tokens: typeof value === 'string' ? [text(value)] : value,
 });
+const openTag = (id: string, indent: string, tag: string, className?: string): CodeLine => line(id, [
+  text(`${indent}<`, 'bracket'),
+  text(tag, 'tag'),
+  ...(className ? [
+    text(' ', 'bracket'),
+    text('class', 'attr'),
+    text('=', 'bracket'),
+    text(`"${className}"`, 'string'),
+  ] : []),
+  text('>', 'bracket'),
+]);
+const closeTag = (id: string, indent: string, tag: string): CodeLine => line(id, [
+  text(`${indent}</`, 'bracket'),
+  text(tag, 'tag'),
+  text('>', 'bracket'),
+]);
+const contentTag = (id: string, tag: string, content: string, target?: string): CodeLine => line(id, [
+  text('    <', 'bracket'),
+  text(tag, 'tag'),
+  text('>', 'bracket'),
+  text(content),
+  text('</', 'bracket'),
+  text(tag, 'tag'),
+  text('>', 'bracket'),
+], target);
 
 export const homeCodeLines: CodeLine[] = [
-  line('home-file', '// index.astro'),
-  line('home-name', 'kamil ayupov'),
-  line('home-role', 'ai engineer · production python'),
-  line('home-specialization', 'llm apps · rag · agents · tools · evaluation'),
+  line('home-file', [text('<!-- index.astro -->', 'comment')]),
+  openTag('home-section', '', 'section', 'about'),
+  openTag('home-header', '  ', 'header'),
+  contentTag('home-name', 'h1', 'kamil ayupov'),
+  openTag('home-role-tag', '    ', 'p', 'role'),
+  line('home-role', '      ai engineer · production python'),
+  line('home-specialization', '      llm apps · rag · agents · tools · evaluation'),
+  closeTag('home-role-close', '    ', 'p'),
+  closeTag('home-header-close', '  ', 'header'),
   line('home-space', ''),
-  line('home-projects', '→ view projects', 'action-projects'),
-  line('home-cv', '↓ download cv', 'action-cv'),
-  line('home-email', '@ ayupovkamil@gmail.com', 'contact-email'),
-  line('home-github', 'gh github.com/rmirsh', 'contact-github'),
-  line('home-linkedin', 'in linkedin.com/in/kamil-ayupov-79261a289', 'contact-linkedin'),
+  openTag('home-actions', '  ', 'nav', 'actions'),
+  contentTag('home-projects', 'a', 'view projects', 'action-projects'),
+  contentTag('home-cv', 'a', 'download cv', 'action-cv'),
+  closeTag('home-actions-close', '  ', 'nav'),
+  line('home-contact-space', ''),
+  openTag('home-contacts', '  ', 'ul', 'contact'),
+  contentTag('home-email', 'li', 'ayupovkamil@gmail.com', 'contact-email'),
+  contentTag('home-github', 'li', 'github.com/rmirsh', 'contact-github'),
+  contentTag('home-linkedin', 'li', 'linkedin.com/in/kamil-ai-engineer', 'contact-linkedin'),
+  closeTag('home-contacts-close', '  ', 'ul'),
   line('home-stack-space', ''),
+  openTag('home-stack', '  ', 'div', 'stack'),
   ...stackGroups.flatMap(group => [
-    line(`${group.id}-category`, `// ${group.label.en}`, group.target),
-    ...group.technologies.map(tech => line(`${group.id}-${tech.id}`, `  ${tech.name.toLowerCase()}`, tech.target)),
+    line(`${group.id}-category`, [text(`    <!-- ${group.label.en} -->`, 'comment')], group.target),
+    ...group.technologies.map(tech => line(
+      `${group.id}-${tech.id}`,
+      [text(`      ${tech.name.toLowerCase()}`, 'string')],
+      tech.target,
+    )),
   ]),
+  closeTag('home-stack-close', '  ', 'div'),
+  closeTag('home-section-close', '', 'section'),
 ];
 
 const actionDetails: Record<string, PanelDetail> = {

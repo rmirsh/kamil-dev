@@ -51,10 +51,33 @@ test('home has one primary action and preserves secondary and tertiary links', a
   await expect(page.locator('.profile-action.secondary')).toHaveAttribute('href', '/Kamil-Ayupov-CV.pdf');
   await expect(page.locator('[data-code-target="contact-email"]')).toHaveAttribute('href', 'mailto:ayupovkamil@gmail.com');
   await expect(page.locator('[data-code-target="contact-github"]')).toHaveAttribute('href', 'https://github.com/rmirsh');
-  await expect(page.locator('[data-code-target="contact-linkedin"]')).toHaveAttribute('href', 'https://www.linkedin.com/in/kamil-ayupov-79261a289/');
+  await expect(page.locator('[data-code-target="contact-linkedin"]')).toHaveAttribute('href', 'https://www.linkedin.com/in/kamil-ai-engineer/');
+  await expect(page.locator('.profile-actions svg.lucide')).toHaveCount(2);
+  await expect(page.locator('.contact-actions svg.lucide')).toHaveCount(3);
+  expect(await page.locator('.profile-actions svg, .contact-actions svg').evaluateAll(elements =>
+    elements.every(element => element.getAttribute('aria-hidden') === 'true'),
+  )).toBe(true);
+  await expect(page.locator('.profile-actions')).not.toContainText('→');
+  await expect(page.locator('.profile-actions')).not.toContainText('↓');
+  for (const contact of await page.locator('.contact-actions a').all()) {
+    expect(await contact.evaluate(element => getComputedStyle(element).borderBottomStyle)).toBe('solid');
+    expect(await contact.evaluate(element => getComputedStyle(element).borderBottomColor)).not.toBe('rgba(0, 0, 0, 0)');
+  }
   await expect(page.locator('.tech-button')).toHaveCount(23);
   await expect(page.locator('.stack-category')).toHaveCount(3);
   await expectNoOverflow(page);
+});
+
+test('home code panel preserves escaped HTML-like source with syntax colors', async ({ page }) => {
+  await page.goto('/');
+  const panel = page.locator('.code-panel');
+  await expect(panel.locator('.syn-tag').first()).toBeVisible();
+  await expect(panel.locator('.syn-attr').first()).toBeVisible();
+  await expect(panel.locator('.syn-string').first()).toBeVisible();
+  await expect(panel.locator('.syn-bracket').first()).toBeVisible();
+  await expect(panel.locator('.syn-comment').first()).toContainText('<!-- index.astro -->');
+  await expect(panel.locator('[data-line-id="home-section"]')).toContainText('<section class="about">');
+  expect(await panel.locator('[data-line-id="home-section"]').evaluate(element => element.innerHTML)).toContain('&lt;');
 });
 
 test('desktop hover, focus, pin restoration, repeat click and Escape work without page scrolling', async ({ page }) => {
@@ -134,7 +157,10 @@ test('sequential Astro navigation keeps one active tab and does not duplicate re
 
   await page.locator('.tab', { hasText: 'index.html' }).click();
   await expect(page).toHaveURL(/\/$/);
+  await page.waitForLoadState('networkidle');
   const openai = page.locator('[data-code-target="tech-openai"]');
+  await openai.hover();
+  await expect(page.locator('[data-code-detail]')).toBeVisible();
   await openai.click();
   await expect(openai).toHaveAttribute('aria-pressed', 'true');
   await openai.click();

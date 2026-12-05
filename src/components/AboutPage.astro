@@ -1,4 +1,5 @@
 ---
+import { Download, FolderGit2, Github, Linkedin, Mail } from '@lucide/astro';
 import IdeLayout from '../layouts/IdeLayout.astro';
 import CodePanel from './CodePanel.astro';
 import { homeCodeLines, stackGroups } from '../data/home-panel';
@@ -38,19 +39,19 @@ const { currentPath } = Astro.props;
 
     <nav class="profile-actions" aria-label="primary actions">
       <a class="profile-action primary" href="/projects" data-code-target="action-projects">
+        <FolderGit2 size={16} stroke-width={1.8} aria-hidden="true" />
         <span class="en">view projects</span><span class="ru">смотреть проекты</span>
-        <span aria-hidden="true">→</span>
       </a>
       <a class="profile-action secondary" href="/Kamil-Ayupov-CV.pdf" download data-code-target="action-cv">
+        <Download size={16} stroke-width={1.8} aria-hidden="true" />
         <span class="en">download cv</span><span class="ru">скачать cv</span>
-        <span aria-hidden="true">↓</span>
       </a>
     </nav>
 
     <nav class="contact-actions" aria-label="contact links">
-      <a href="mailto:ayupovkamil@gmail.com" data-code-target="contact-email">email</a>
-      <a href="https://github.com/rmirsh" target="_blank" rel="noopener noreferrer" data-code-target="contact-github">github</a>
-      <a href="https://www.linkedin.com/in/kamil-ayupov-79261a289/" target="_blank" rel="noopener noreferrer" data-code-target="contact-linkedin">linkedin</a>
+      <a href="mailto:ayupovkamil@gmail.com" data-code-target="contact-email"><Mail size={16} stroke-width={1.8} aria-hidden="true" />email</a>
+      <a href="https://github.com/rmirsh" target="_blank" rel="noopener noreferrer" data-code-target="contact-github"><Github size={16} stroke-width={1.8} aria-hidden="true" />github</a>
+      <a href="https://www.linkedin.com/in/kamil-ai-engineer/" target="_blank" rel="noopener noreferrer" data-code-target="contact-linkedin"><Linkedin size={16} stroke-width={1.8} aria-hidden="true" />linkedin</a>
     </nav>
 
     <div class="section-label">

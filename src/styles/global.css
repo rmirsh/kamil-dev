@@ -797,15 +797,29 @@ html[data-lang="ru"] .en { display: none; }
 }
 
 .contact-actions a {
-  color: var(--fg-2);
-  border-bottom: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  color: var(--syn-attr);
+  border-bottom: 1px solid currentColor;
   transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+
+.contact-actions a svg,
+.profile-action svg {
+  flex-shrink: 0;
 }
 
 .contact-actions a:hover,
 .contact-actions a:focus-visible {
   color: var(--fg-0);
   border-bottom-color: currentColor;
+}
+
+@media (pointer: coarse) {
+  .contact-actions a {
+    min-height: 44px;
+  }
 }
 
 .stack-groups {

@@ -25,4 +25,19 @@ describe('home panel data', () => {
       }
     }
   });
+
+  it('represents the home panel as syntax-highlighted HTML-like markup', () => {
+    const tokens = homeCodeLines.flatMap(line => line.tokens);
+    expect(tokens).toContainEqual({ text: 'section', syntax: 'tag' });
+    expect(tokens).toContainEqual({ text: 'class', syntax: 'attr' });
+    expect(tokens).toContainEqual({ text: '"about"', syntax: 'string' });
+    expect(tokens).toContainEqual({ text: '<', syntax: 'bracket' });
+    expect(tokens).toContainEqual({ text: '<!-- index.astro -->', syntax: 'comment' });
+  });
+
+  it('uses the current LinkedIn profile in the code panel', () => {
+    const linkedin = homeCodeLines.find(line => line.target === 'contact-linkedin');
+    expect(linkedin?.tokens.map(token => token.text).join('')).toContain('linkedin.com/in/kamil-ai-engineer');
+    expect(linkedin?.tokens.map(token => token.text).join('')).not.toContain('kamil-ayupov-79261a289');
+  });
 });
