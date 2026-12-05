@@ -58,7 +58,7 @@ for (let r = 0; r < 1000; r++) {
   <div class="ide-wrap">
     <TabBar currentPath={currentPath} />
     <div class="split">
-      <div class="code-panel" aria-hidden={codeInteractive ? undefined : 'true'}>
+      <div class="code-panel" data-code-panel aria-hidden={codeInteractive ? undefined : 'true'}>
         <slot name="code" />
       </div>
       <div class="split-divider"></div>
