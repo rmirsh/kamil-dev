@@ -5,7 +5,10 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.14",
@@ -14,6 +17,9 @@
     "astro": "^5.18.1"
   },
   "devDependencies": {
-    "@vercel/node": "^5.8.4"
+    "@playwright/test": "^1.65.2",
+    "@vercel/node": "^5.8.4",
+    "jsdom": "^31.0.1",
+    "vitest": "^5.1.2"
   }
 }
