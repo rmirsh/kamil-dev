@@ -180,7 +180,7 @@ export const homePanelDetails: Record<string, PanelDetail> = {
   ...actionDetails,
   ...Object.fromEntries(stackGroups.flatMap(group => [
     [group.target, {
-      label: { en: `stack.${group.id}`, ru: `стек.${group.id}` },
+      label: { en: `stack.${group.id}`, ru: `stack.${group.id}` },
       lines: [group.summary],
     }],
     ...group.technologies.map(tech => [tech.target, {

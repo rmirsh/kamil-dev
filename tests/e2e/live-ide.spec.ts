@@ -132,6 +132,9 @@ test('theme and language changes preserve pinning and expose accessible states',
   await expect(page.locator('#lang-btn')).toHaveAttribute('aria-label', /английский/);
   await expect(page.locator('#theme-btn')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#theme-btn')).toHaveAttribute('aria-label', /тёмную/);
+  await expect(page.locator('.section-label .ru')).toHaveText('stack');
+  await page.locator('[data-code-target="stack-ai"]').click();
+  await expect(page.locator('[data-detail-label]')).toHaveText('stack.ai');
 });
 
 test('sequential Astro navigation keeps one active tab and does not duplicate reactions', async ({ page }) => {
