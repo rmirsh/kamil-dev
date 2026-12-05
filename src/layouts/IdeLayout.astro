@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
 import TabBar from '../components/TabBar.astro';
 import StatusBar from '../components/StatusBar.astro';
 
@@ -45,12 +46,17 @@ for (let r = 0; r < 1000; r++) {
   <title data-en={`${title} — kamil.dev`} data-ru={`${titleRu ?? title} — kamil.dev`}>{title} — kamil.dev</title>
   <meta name="description" content={description} data-en={description} data-ru={descriptionRu ?? description} />
   <link rel="icon" type="image/svg+xml" href="/k.svg" />
+  <ClientRouter />
   <script is:inline>
     (function () {
-      var t = localStorage.getItem('theme');
-      var l = localStorage.getItem('lang');
-      if (t) document.documentElement.dataset.theme = t;
-      if (l) document.documentElement.dataset.lang = l;
+      try {
+        var theme = localStorage.getItem('theme');
+        var lang = localStorage.getItem('lang');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+        if (lang === 'en' || lang === 'ru') document.documentElement.dataset.lang = lang;
+      } catch (error) {
+        // Static defaults remain available when storage is blocked.
+      }
     })();
   </script>
 </head>

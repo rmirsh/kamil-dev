@@ -5,9 +5,9 @@ interface Props {
 const { currentPath } = Astro.props;
 
 const tabs = [
-  { label: 'index.html',    href: '/',         match: (p: string) => p === '/' },
+  { label: 'index.html', href: '/', match: (p: string) => p === '/' },
   { label: 'projects.html', href: '/projects', match: (p: string) => p.startsWith('/projects') },
-  { label: 'blog/',       href: '/blog',     match: (p: string) => p.startsWith('/blog') },
+  { label: 'blog/', href: '/blog', match: (p: string) => p.startsWith('/blog') },
 ];
 ---
 <nav class="tab-bar" role="navigation" aria-label="site navigation">
@@ -22,40 +22,24 @@ const tabs = [
     </a>
   ))}
   <div class="tab-controls">
-    <button class="ctrl-btn" id="lang-btn" aria-label="toggle language">ru</button>
-    <button class="ctrl-btn" id="theme-btn" aria-label="toggle theme">◐</button>
+    <button class="ctrl-btn" id="lang-btn" type="button" aria-label="Switch to Russian" aria-pressed="false">ru</button>
+    <button class="ctrl-btn" id="theme-btn" type="button" aria-label="Switch to light theme" aria-pressed="false">◐</button>
   </div>
 </nav>
 
 <script>
-  const langBtn = document.getElementById('lang-btn') as HTMLButtonElement | null;
-  const themeBtn = document.getElementById('theme-btn') as HTMLButtonElement | null;
+  import { initSettings } from '../scripts/settings';
 
-  function syncButtons() {
-    const lang = document.documentElement.dataset.lang ?? 'en';
-    const theme = document.documentElement.dataset.theme ?? 'dark';
-    document.documentElement.lang = lang;
-    const pageTitle = document.querySelector('title[data-en][data-ru]') as HTMLElement | null;
-    const description = document.querySelector('meta[name="description"][data-en][data-ru]') as HTMLMetaElement | null;
-    if (pageTitle) document.title = pageTitle.dataset[lang] ?? document.title;
-    if (description) description.content = description.dataset[lang] ?? description.content;
-    if (langBtn) langBtn.textContent = lang === 'en' ? 'ru' : 'en';
-    if (themeBtn) themeBtn.textContent = theme === 'dark' ? '◑' : '◐';
-  }
+  let cleanup: (() => void) | undefined;
+  const setup = () => {
+    cleanup?.();
+    cleanup = initSettings(document);
+  };
 
-  langBtn?.addEventListener('click', () => {
-    const next = (document.documentElement.dataset.lang ?? 'en') === 'en' ? 'ru' : 'en';
-    document.documentElement.dataset.lang = next;
-    localStorage.setItem('lang', next);
-    syncButtons();
+  document.addEventListener('astro:page-load', setup);
+  document.addEventListener('astro:before-swap', () => {
+    cleanup?.();
+    cleanup = undefined;
   });
-
-  themeBtn?.addEventListener('click', () => {
-    const next = (document.documentElement.dataset.theme ?? 'dark') === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    localStorage.setItem('theme', next);
-    syncButtons();
-  });
-
-  syncButtons();
+  setup();
 </script>
