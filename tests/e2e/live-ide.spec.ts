@@ -44,15 +44,16 @@ test.afterEach(() => {
   expect(errors).toEqual([]);
 });
 
-test('home has one primary action and preserves secondary and tertiary links', async ({ page }) => {
+test('home omits the projects CTA and preserves CV and contact links', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.profile-action.primary')).toHaveCount(1);
-  await expect(page.locator('.profile-action.primary')).toHaveAttribute('href', '/projects');
+  await expect(page.locator('.profile-action.primary')).toHaveCount(0);
+  await expect(page.locator('[data-code-target="action-projects"]')).toHaveCount(0);
+  await expect(page.locator('.profile-action.secondary')).toHaveCount(1);
   await expect(page.locator('.profile-action.secondary')).toHaveAttribute('href', '/Kamil-Ayupov-CV.pdf');
   await expect(page.locator('[data-code-target="contact-email"]')).toHaveAttribute('href', 'mailto:ayupovkamil@gmail.com');
   await expect(page.locator('[data-code-target="contact-github"]')).toHaveAttribute('href', 'https://github.com/rmirsh');
   await expect(page.locator('[data-code-target="contact-linkedin"]')).toHaveAttribute('href', 'https://www.linkedin.com/in/kamil-ai-engineer/');
-  await expect(page.locator('.profile-actions svg.lucide')).toHaveCount(2);
+  await expect(page.locator('.profile-actions svg.lucide')).toHaveCount(1);
   await expect(page.locator('.contact-actions svg.lucide')).toHaveCount(3);
   expect(await page.locator('.profile-actions svg, .contact-actions svg').evaluateAll(elements =>
     elements.every(element => element.getAttribute('aria-hidden') === 'true'),
@@ -178,8 +179,8 @@ test('content, static code and blog links work without JavaScript', async ({ bro
   await page.goto('http://127.0.0.1:4327/');
   await expect(page.locator('.display-text')).toContainText('kamil ayupov');
   await expect(page.locator('.tech-button')).toHaveCount(23);
-  await expect(page.locator('.profile-action.primary')).toBeVisible();
   await expect(page.locator('.profile-action.secondary')).toBeVisible();
+  await expect(page.locator('[data-code-target="action-projects"]')).toHaveCount(0);
   await expect(page.locator('.code-line').first()).toBeVisible();
   await expect(page.locator('.ascii-base')).not.toBeEmpty();
 
@@ -247,6 +248,10 @@ test('mobile touch keeps content available, has 44px targets and no overflow', a
   await page.goto('http://127.0.0.1:4327/');
 
   await expect(page.locator('.code-panel')).toBeHidden();
+  const cv = page.locator('.profile-action.secondary');
+  const cvBox = await cv.boundingBox();
+  const actionsWidth = await page.locator('.profile-actions').evaluate(element => element.clientWidth);
+  expect(cvBox?.width).toBeCloseTo(actionsWidth, 0);
   const openai = page.locator('[data-code-target="tech-openai"]');
   await openai.tap();
   await expect(openai).toHaveAttribute('aria-pressed', 'true');
@@ -268,7 +273,7 @@ test('interactive text contrast and focus visibility pass in both themes', async
   for (const theme of ['dark', 'light']) {
     if (await page.locator('html').getAttribute('data-theme') !== theme) await page.locator('#theme-btn').click();
     expect(await contrastRatio(page, '.tech-button')).toBeGreaterThanOrEqual(4.5);
-    expect(await contrastRatio(page, '.profile-action.primary')).toBeGreaterThanOrEqual(4.5);
+    expect(await contrastRatio(page, '.profile-action.secondary')).toBeGreaterThanOrEqual(4.5);
     await openai.click();
     expect(await contrastRatio(page, '.tech-button[aria-pressed="true"]')).toBeGreaterThanOrEqual(4.5);
     await page.keyboard.press('Tab');

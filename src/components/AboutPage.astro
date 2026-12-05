@@ -1,5 +1,5 @@
 ---
-import { Download, FolderGit2, Github, Linkedin, Mail } from '@lucide/astro';
+import { Download, Github, Linkedin, Mail } from '@lucide/astro';
 import IdeLayout from '../layouts/IdeLayout.astro';
 import CodePanel from './CodePanel.astro';
 import { homeCodeLines, stackGroups } from '../data/home-panel';
@@ -38,10 +38,6 @@ const { currentPath } = Astro.props;
     </p>
 
     <nav class="profile-actions" aria-label="primary actions">
-      <a class="profile-action primary" href="/projects" data-code-target="action-projects">
-        <FolderGit2 size={16} stroke-width={1.8} aria-hidden="true" />
-        <span class="en">view projects</span><span class="ru">смотреть проекты</span>
-      </a>
       <a class="profile-action secondary" href="/Kamil-Ayupov-CV.pdf" download data-code-target="action-cv">
         <Download size={16} stroke-width={1.8} aria-hidden="true" />
         <span class="en">download cv</span><span class="ru">скачать cv</span>

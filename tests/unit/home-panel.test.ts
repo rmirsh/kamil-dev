@@ -13,11 +13,13 @@ describe('home panel data', () => {
 
   it('gives every controllable target localized details and at least one code line', () => {
     const targets = new Set(homeCodeLines.map(line => line.target).filter(Boolean));
-    for (const target of ['stack-ai', 'stack-backend', 'stack-infrastructure', 'action-projects', 'action-cv', 'contact-email', 'contact-github', 'contact-linkedin']) {
+    for (const target of ['stack-ai', 'stack-backend', 'stack-infrastructure', 'action-cv', 'contact-email', 'contact-github', 'contact-linkedin']) {
       expect(targets.has(target)).toBe(true);
       expect(homePanelDetails[target].lines.length).toBeGreaterThan(0);
       expect(homePanelDetails[target].lines.length).toBeLessThanOrEqual(3);
     }
+    expect(targets.has('action-projects')).toBe(false);
+    expect(homePanelDetails['action-projects']).toBeUndefined();
     for (const group of stackGroups) {
       for (const tech of group.technologies) {
         expect(targets.has(tech.target)).toBe(true);

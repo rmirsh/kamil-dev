@@ -130,7 +130,6 @@ export const homeCodeLines: CodeLine[] = [
   closeTag('home-header-close', '  ', 'header'),
   line('home-space', ''),
   openTag('home-actions', '  ', 'nav', 'actions'),
-  contentTag('home-projects', 'a', 'view projects', 'action-projects'),
   contentTag('home-cv', 'a', 'download cv', 'action-cv'),
   closeTag('home-actions-close', '  ', 'nav'),
   line('home-contact-space', ''),
@@ -154,10 +153,6 @@ export const homeCodeLines: CodeLine[] = [
 ];
 
 const actionDetails: Record<string, PanelDetail> = {
-  'action-projects': {
-    label: { en: 'action.projects', ru: 'действие.проекты' },
-    lines: [{ en: 'Browse public work and repositories.', ru: 'Открыть публичные работы и репозитории.' }],
-  },
   'action-cv': {
     label: { en: 'action.cv', ru: 'действие.cv' },
     lines: [{ en: "Download Kamil's current CV.", ru: 'Скачать актуальное CV Kamil.' }],
