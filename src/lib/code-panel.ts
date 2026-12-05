@@ -39,7 +39,7 @@ function renderToken(token: CodeToken): string {
 export function renderCodeLines(lines: CodeLine[]): string {
   return lines.map((line, index) => {
     const target = line.target ? ` data-target="${escapeHtml(line.target)}"` : '';
-    return `<div class="code-line" data-line-id="${escapeHtml(line.id)}"${target}>` +
+    return `<div class="code-line" data-code-line data-line-id="${escapeHtml(line.id)}"${target}>` +
       `<span class="line-num" aria-hidden="true">${index + 1}</span>` +
       `<span class="code-content">${line.tokens.map(renderToken).join('')}</span></div>`;
   }).join('');

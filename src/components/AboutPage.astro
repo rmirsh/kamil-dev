@@ -85,3 +85,21 @@ const { currentPath } = Astro.props;
     </div>
   </Fragment>
 </IdeLayout>
+
+<script>
+  import { initCodePanel } from '../scripts/code-panel';
+  import { homePanelDetails } from '../data/home-panel';
+
+  let cleanup: (() => void) | undefined;
+  const setup = () => {
+    cleanup?.();
+    cleanup = initCodePanel(document, homePanelDetails);
+  };
+
+  document.addEventListener('astro:page-load', setup);
+  document.addEventListener('astro:before-swap', () => {
+    cleanup?.();
+    cleanup = undefined;
+  });
+  setup();
+</script>
