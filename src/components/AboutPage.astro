@@ -1,60 +1,8 @@
 ---
+import { Download, Github, Linkedin, Mail } from '@lucide/astro';
 import IdeLayout from '../layouts/IdeLayout.astro';
-
-const codeLines = [
-/*  { c: 'comment', t: '&lt;!-- index.astro --&gt;' }, 
-  { c: '', t: '' },
-  */
-  { c: 'bracket', t: '&lt;', next: [{ c: 'tag', t: 'section' }, { c: 'bracket', t: ' ' }, { c: 'attr', t: 'class' }, { c: 'bracket', t: '=' }, { c: 'string', t: '"about"' }, { c: 'bracket', t: '&gt;' }] },
-  { c: 'bracket', t: '  &lt;', next: [{ c: 'tag', t: 'header' }, { c: 'bracket', t: '&gt;' }] },
-  { c: 'bracket', t: '    &lt;', next: [{ c: 'tag', t: 'h1' }, { c: 'bracket', t: '&gt;' }, { c: 'text', t: 'kamil ayupov' }, { c: 'bracket', t: '&lt;/' }, { c: 'tag', t: 'h1' }, { c: 'bracket', t: '&gt;' }] },
-  { c: 'bracket', t: '    &lt;', next: [{ c: 'tag', t: 'p' }, { c: 'bracket', t: ' ' }, { c: 'attr', t: 'class' }, { c: 'bracket', t: '=' }, { c: 'string', t: '"role"' }, { c: 'bracket', t: '&gt;' }] },
-  { c: 'text', t: '      ai engineer' },
-  { c: 'bracket', t: '    &lt;/', next: [{ c: 'tag', t: 'p' }, { c: 'bracket', t: '&gt;' }] },
-  { c: 'bracket', t: '  &lt;/', next: [{ c: 'tag', t: 'header' }, { c: 'bracket', t: '&gt;' }] },
-  { c: '', t: '' },
-  { c: 'bracket', t: '  &lt;', next: [{ c: 'tag', t: 'p' }, { c: 'bracket', t: ' ' }, { c: 'attr', t: 'class' }, { c: 'bracket', t: '=' }, { c: 'string', t: '"bio"' }, { c: 'bracket', t: '&gt;' }] },
-  { c: 'text', t: '    5 years building production python systems' },
-  { c: 'text', t: '    and llm-powered applications for enterprise platforms.' },
-  { c: 'text', t: '    portugal · eu remote · b2b contractor' },
-  { c: 'bracket', t: '  &lt;/', next: [{ c: 'tag', t: 'p' }, { c: 'bracket', t: '&gt;' }] },
-  { c: '', t: '' },
-  { c: 'bracket', t: '  &lt;', next: [{ c: 'tag', t: 'ul' }, { c: 'bracket', t: ' ' }, { c: 'attr', t: 'class' }, { c: 'bracket', t: '=' }, { c: 'string', t: '"contact"' }, { c: 'bracket', t: '&gt;' }] },
-  { c: 'text', t: '    &lt;li&gt;&gt; github.com/rmirsh&lt;/li&gt;' },
-  { c: 'text', t: '    &lt;li&gt;&gt; ayupovkamil@gmail.com&lt;/li&gt;' },
-  { c: 'text', t: '    &lt;li&gt;&gt; linkedin.com/in/kamil-ayupov-79261a289&lt;/li&gt;' },
-  { c: 'text', t: '    &lt;li&gt;&gt; download cv.pdf&lt;/li&gt;' },
-  { c: 'bracket', t: '  &lt;/', next: [{ c: 'tag', t: 'ul' }, { c: 'bracket', t: '&gt;' }] },
-  { c: '', t: '' },
-  { c: 'bracket', t: '  &lt;', next: [{ c: 'tag', t: 'div' }, { c: 'bracket', t: ' ' }, { c: 'attr', t: 'class' }, { c: 'bracket', t: '=' }, { c: 'string', t: '"stack"' }, { c: 'bracket', t: '&gt;' }] },
-  { c: 'comment', t: '    &lt;!-- openai langgraph mcp rag --&gt;' },
-  { c: 'comment', t: '    &lt;!-- python fastapi django postgres --&gt;' },
-  { c: 'comment', t: '    &lt;!-- kafka redis docker kubernetes --&gt;' },
-  { c: 'bracket', t: '  &lt;/', next: [{ c: 'tag', t: 'div' }, { c: 'bracket', t: '&gt;' }] },
-  { c: 'bracket', t: '&lt;/', next: [{ c: 'tag', t: 'section' }, { c: 'bracket', t: '&gt;' }] },
-];
-
-type Token = { c: string; t: string };
-type Line = { c: string; t: string; next?: Token[] };
-
-function renderLine(line: Line): string {
-  if (line.next) {
-    const start = line.c ? `<span class="syn-${line.c}">${line.t}</span>` : line.t;
-    const rest = line.next.map(tok =>
-      tok.c ? `<span class="syn-${tok.c}">${tok.t}</span>` : tok.t
-    ).join('');
-    return start + rest;
-  }
-  if (!line.c) return line.t;
-  return `<span class="syn-${line.c}">${line.t}</span>`;
-}
-
-const stack = [
-  ['openai api', 'langgraph', 'langchain', 'mcp', 'rag', 'pgvector', 'deepeval'],
-  ['python', 'fastapi', 'django', 'pydantic', 'sqlalchemy', 'postgresql'],
-  ['kafka', 'rabbitmq', 'redis', 'celery', 'airflow'],
-  ['docker', 'kubernetes', 'helm', 'pytest', 'opentelemetry'],
-];
+import CodePanel from './CodePanel.astro';
+import { homeCodeLines, stackGroups } from '../data/home-panel';
 
 interface Props {
   currentPath: string;
@@ -70,12 +18,11 @@ const { currentPath } = Astro.props;
   description="Kamil Ayupov is an AI Engineer with 5 years of experience building production Python systems, LLM applications, RAG pipelines, and AI agents."
 >
   <Fragment slot="code">
-    {codeLines.map((line, i) => (
-      <div class="code-line">
-        <span class="line-num">{i + 1}</span>
-        <span class="code-content" set:html={renderLine(line as Line)} />
-      </div>
-    ))}
+    <CodePanel lines={homeCodeLines} />
+    <div class="code-detail" data-code-detail hidden>
+      <span class="code-detail-label" data-detail-label></span>
+      <div class="code-detail-lines" data-detail-lines></div>
+    </div>
   </Fragment>
 
   <Fragment slot="content">
@@ -86,41 +33,70 @@ const { currentPath } = Astro.props;
       <span class="ru">ai-инженер · 5 лет в разработке программного обеспечения</span>
     </p>
     <p class="about-bio">
-      <span class="en">i build production python systems and llm-powered applications. my work covers
-      backend engineering, rag, ai agents, tool calling, evaluation, and ai integration for enterprise platforms.
-      based in portugal and available for eu-remote b2b contracts.</span>
-      <span class="ru">разрабатываю production-системы на python и приложения на базе llm. занимаюсь
-      backend-разработкой, rag, ai-агентами, вызовом инструментов, оценкой качества и интеграцией ai
-      в корпоративные платформы. живу в португалии и работаю удалённо по b2b-контрактам в ес.</span>
+      <span class="en">i build production python systems and llm-powered applications. my work covers backend engineering, rag, ai agents, tool calling, evaluation, and ai integration for enterprise platforms. based in portugal and available for eu-remote b2b contracts.</span>
+      <span class="ru">разрабатываю production-системы на python и приложения на базе llm. занимаюсь backend-разработкой, rag, ai-агентами, вызовом инструментов, оценкой качества и интеграцией ai в корпоративные платформы. живу в португалии и работаю удалённо по b2b-контрактам в ес.</span>
     </p>
 
-    <nav class="profile-actions" aria-label="contact and cv">
-      <a class="profile-action" href="https://github.com/rmirsh" target="_blank" rel="noopener" title="github.com/rmirsh">
-        <span class="profile-action-icon" aria-hidden="true">gh</span>
-        <span>github</span>
-      </a>
-      <a class="profile-action" href="mailto:ayupovkamil@gmail.com" title="ayupovkamil@gmail.com">
-        <span class="profile-action-icon" aria-hidden="true">@</span>
-        <span class="en">email</span><span class="ru">почта</span>
-      </a>
-      <a class="profile-action" href="https://www.linkedin.com/in/kamil-ayupov-79261a289/" target="_blank" rel="noopener" title="linkedin.com/in/kamil-ayupov-79261a289">
-        <span class="profile-action-icon" aria-hidden="true">in</span>
-        <span>linkedin</span>
-      </a>
-      <a class="profile-action primary" href="/Kamil-Ayupov-CV.pdf" download>
-        <span class="profile-action-icon" aria-hidden="true">↓</span>
+    <nav class="profile-actions" aria-label="primary actions">
+      <a class="profile-action secondary" href="/Kamil-Ayupov-CV.pdf" download data-code-target="action-cv">
+        <Download size={16} stroke-width={1.8} aria-hidden="true" />
         <span class="en">download cv</span><span class="ru">скачать cv</span>
       </a>
     </nav>
 
-    <div class="section-label">
-      <span class="en">stack</span><span class="ru">стек</span>
-    </div>
-    {stack.map(group => (
-      <div class="stack-list">
-        {group.map(tag => <span class="tag">{tag}</span>)}
-      </div>
-    ))}
+    <nav class="contact-actions" aria-label="contact links">
+      <a href="mailto:ayupovkamil@gmail.com" data-code-target="contact-email"><Mail size={16} stroke-width={1.8} aria-hidden="true" />email</a>
+      <a href="https://github.com/rmirsh" target="_blank" rel="noopener noreferrer" data-code-target="contact-github"><Github size={16} stroke-width={1.8} aria-hidden="true" />github</a>
+      <a href="https://www.linkedin.com/in/kamil-ai-engineer/" target="_blank" rel="noopener noreferrer" data-code-target="contact-linkedin"><Linkedin size={16} stroke-width={1.8} aria-hidden="true" />linkedin</a>
+    </nav>
 
+    <div class="section-label">
+      <span class="en">stack</span><span class="ru">stack</span>
+    </div>
+    <div class="stack-groups">
+      {stackGroups.map(group => (
+        <section class="stack-group" aria-labelledby={`stack-${group.id}`}>
+          <button
+            id={`stack-${group.id}`}
+            class="stack-category"
+            type="button"
+            data-code-target={group.target}
+            data-code-toggle
+            aria-pressed="false"
+          >
+            <span class="en">{group.label.en}</span><span class="ru">{group.label.ru}</span>
+          </button>
+          <div class="stack-list">
+            {group.technologies.map(tech => (
+              <button
+                class="tag tech-button"
+                type="button"
+                data-code-target={tech.target}
+                data-code-toggle
+                aria-pressed="false"
+              >{tech.name}</button>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
   </Fragment>
 </IdeLayout>
+
+<script>
+  import { initCodePanel } from '../scripts/code-panel';
+  import { homePanelDetails } from '../data/home-panel';
+
+  let cleanup: (() => void) | undefined;
+  const setup = () => {
+    cleanup?.();
+    cleanup = initCodePanel(document, homePanelDetails);
+  };
+
+  document.addEventListener('astro:page-load', setup);
+  document.addEventListener('astro:before-swap', () => {
+    cleanup?.();
+    cleanup = undefined;
+  });
+  setup();
+</script>

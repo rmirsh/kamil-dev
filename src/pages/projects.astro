@@ -1,6 +1,11 @@
 ---
 import IdeLayout from '../layouts/IdeLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import ProjectCase from '../components/ProjectCase.astro';
+import CodePanel from '../components/CodePanel.astro';
+import { projectsCodeLines } from '../data/code-samples';
+import { projectCases } from '../data/cases';
+import { getPublishedCases, sortRepositories } from '../lib/projects';
 
 interface GHRepo {
   name: string;
@@ -14,6 +19,7 @@ interface GHRepo {
 }
 
 const GITHUB_USER = 'rmirsh';
+const cases = getPublishedCases(projectCases);
 
 let repos: GHRepo[] = [];
 let fetchError = false;
@@ -33,48 +39,19 @@ try {
 
   if (res.ok) {
     const data: GHRepo[] = await res.json();
-    repos = data
-      .filter(r => !r.fork)
-      .sort((a, b) => b.stargazers_count - a.stargazers_count ||
-                      new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime());
+    repos = sortRepositories(data.filter(repo => !repo.fork));
   } else {
     fetchError = true;
+    console.error('[projects] GitHub request failed during build.', res.status);
   }
-} catch {
+} catch (error) {
   fetchError = true;
+  console.error('[projects] GitHub request failed during build.', error);
 }
-
-const codeLines = [
-/*
-  { html: '<span class="syn-comment">&lt;!-- projects.astro --&gt;</span>' },
-  { html: '' },
-  { html: '<span class="syn-comment">&lt;!--</span>' },
-  { html: `<span class="syn-comment">  fetching repos from</span>` },
-  { html: `<span class="syn-comment">  github.com/${GITHUB_USER}</span>` },
-  { html: '<span class="syn-comment">  at build time</span>' },
-  { html: '<span class="syn-comment">--&gt;</span>' },
-  { html: '' },
-  */
-  { html: '<span class="syn-bracket">&lt;</span><span class="syn-tag">section</span> <span class="syn-attr">class</span><span class="syn-bracket">=</span><span class="syn-string">"projects"</span><span class="syn-bracket">&gt;</span>' },
-  { html: '  <span class="syn-bracket">&lt;</span><span class="syn-tag">ul</span> <span class="syn-attr">class</span><span class="syn-bracket">=</span><span class="syn-string">"repo-list"</span><span class="syn-bracket">&gt;</span>' },
-  { html: '    <span class="syn-bracket">&lt;</span><span class="syn-tag">li</span><span class="syn-bracket">&gt;</span>' },
-  { html: '      <span class="syn-bracket">&lt;</span><span class="syn-tag">a</span> <span class="syn-attr">href</span><span class="syn-bracket">=</span><span class="syn-string">"..."</span><span class="syn-bracket">&gt;</span>' },
-  { html: '        <span class="syn-text">repo-name</span>' },
-  { html: '      <span class="syn-bracket">&lt;/</span><span class="syn-tag">a</span><span class="syn-bracket">&gt;</span>' },
-  { html: '    <span class="syn-bracket">&lt;/</span><span class="syn-tag">li</span><span class="syn-bracket">&gt;</span>' },
-  { html: '    <span class="syn-comment">&lt;!-- ... --&gt;</span>' },
-  { html: '  <span class="syn-bracket">&lt;/</span><span class="syn-tag">ul</span><span class="syn-bracket">&gt;</span>' },
-  { html: '<span class="syn-bracket">&lt;/</span><span class="syn-tag">section</span><span class="syn-bracket">&gt;</span>' },
-];
 ---
 <IdeLayout title="projects" section="projects" currentPath="/projects">
   <Fragment slot="code">
-    {codeLines.map((line, i) => (
-      <div class="code-line">
-        <span class="line-num">{i + 1}</span>
-        <span class="code-content" set:html={line.html} />
-      </div>
-    ))}
+    <CodePanel lines={projectsCodeLines} />
   </Fragment>
 
   <Fragment slot="content">
@@ -83,31 +60,48 @@ const codeLines = [
       <span class="ru">проекты</span>
     </div>
 
-    <div class="section-label">
-      <span class="en">public repos · github.com/{GITHUB_USER}</span>
-      <span class="ru">публичные репозитории · github.com/{GITHUB_USER}</span>
-    </div>
-
-    {fetchError ? (
-      <p class="api-fallback">
-        could not fetch repos. set <code>GITHUB_TOKEN</code> env var or rebuild.
-      </p>
-    ) : repos.length === 0 ? (
-      <p class="api-fallback">no public repos found.</p>
-    ) : (
-      <div class="proj-list">
-        {repos.map(repo => (
-          <ProjectCard
-            name={repo.name}
-            description={repo.description}
-            language={repo.language}
-            stars={repo.stargazers_count}
-            topics={repo.topics}
-            url={repo.html_url}
-            updatedAt={repo.updated_at}
-          />
-        ))}
-      </div>
+    {cases.length > 0 && (
+      <section class="case-section" aria-labelledby="case-heading">
+        <h2 id="case-heading" class="section-label">
+          <span class="en">selected cases</span><span class="ru">отобранные кейсы</span>
+        </h2>
+        <div class="case-list">
+          {cases.map(item => <ProjectCase case={item} />)}
+        </div>
+      </section>
     )}
+
+    <section class="repository-section" aria-labelledby="repository-heading">
+      <h2 id="repository-heading" class="section-label">
+        <span class="en">public repos · github.com/{GITHUB_USER}</span>
+        <span class="ru">публичные репозитории · github.com/{GITHUB_USER}</span>
+      </h2>
+
+      {fetchError ? (
+        <p class="api-fallback">
+          <span class="en">The public repository list is temporarily unavailable. Please try again later.</span>
+          <span class="ru">Список публичных репозиториев временно недоступен. Попробуйте позже.</span>
+        </p>
+      ) : repos.length === 0 ? (
+        <p class="api-fallback">
+          <span class="en">No public repositories found.</span>
+          <span class="ru">Публичные репозитории не найдены.</span>
+        </p>
+      ) : (
+        <div class="proj-list">
+          {repos.map(repo => (
+            <ProjectCard
+              name={repo.name}
+              description={repo.description}
+              language={repo.language}
+              stars={repo.stargazers_count}
+              topics={repo.topics}
+              url={repo.html_url}
+              updatedAt={repo.updated_at}
+            />
+          ))}
+        </div>
+      )}
+    </section>
   </Fragment>
 </IdeLayout>

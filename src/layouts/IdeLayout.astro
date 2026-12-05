@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import { createAsciiPattern } from '../scripts/ascii-background';
 import TabBar from '../components/TabBar.astro';
 import StatusBar from '../components/StatusBar.astro';
 
@@ -26,16 +28,8 @@ const {
   codeInteractive = false,
 } = Astro.props;
 
-// ASCII art background — diagonal tile of editor chars
-const CHARS = ['/', '-', '*', '+', '=', '\\'];
-let ascii = '';
-for (let r = 0; r < 1000; r++) {
-  let line = '';
-  for (let c = 0; c < 200; c++) {
-    line += CHARS[(r * 3 + c * 2) % CHARS.length];
-  }
-  ascii += line + '\n';
-}
+// Static fallback remains available without JavaScript.
+const ascii = createAsciiPattern(200, 1000);
 ---
 <!doctype html>
 <html lang="en" data-theme="dark" data-lang="en">
@@ -45,12 +39,17 @@ for (let r = 0; r < 1000; r++) {
   <title data-en={`${title} — kamil.dev`} data-ru={`${titleRu ?? title} — kamil.dev`}>{title} — kamil.dev</title>
   <meta name="description" content={description} data-en={description} data-ru={descriptionRu ?? description} />
   <link rel="icon" type="image/svg+xml" href="/k.svg" />
+  <ClientRouter />
   <script is:inline>
     (function () {
-      var t = localStorage.getItem('theme');
-      var l = localStorage.getItem('lang');
-      if (t) document.documentElement.dataset.theme = t;
-      if (l) document.documentElement.dataset.lang = l;
+      try {
+        var theme = localStorage.getItem('theme');
+        var lang = localStorage.getItem('lang');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+        if (lang === 'en' || lang === 'ru') document.documentElement.dataset.lang = lang;
+      } catch (error) {
+        // Static defaults remain available when storage is blocked.
+      }
     })();
   </script>
 </head>
@@ -58,13 +57,16 @@ for (let r = 0; r < 1000; r++) {
   <div class="ide-wrap">
     <TabBar currentPath={currentPath} />
     <div class="split">
-      <div class="code-panel" aria-hidden={codeInteractive ? undefined : 'true'}>
+      <div class="code-panel" data-code-panel aria-hidden={codeInteractive ? undefined : 'true'}>
         <slot name="code" />
       </div>
       <div class="split-divider"></div>
-      <div class="content-panel">
+      <div class="content-panel" data-ascii-panel>
         <div class="content-wrapper">
-          <div class="ascii-bg" aria-hidden="true">{ascii}</div>
+          <div class="ascii-bg" aria-hidden="true">
+            <div class="ascii-layer ascii-base">{ascii}</div>
+            <div class="ascii-layer ascii-boost" data-ascii-boost>{ascii}</div>
+          </div>
           <div class="content-inner">
             <slot name="content" />
           </div>
@@ -73,5 +75,21 @@ for (let r = 0; r < 1000; r++) {
     </div>
     <StatusBar section={section} sectionRu={sectionRu} sectionHref={sectionHref} />
   </div>
+  <script>
+    import { initAsciiBackground } from '../scripts/ascii-background';
+
+    let cleanup: (() => void) | undefined;
+    const setup = () => {
+      cleanup?.();
+      cleanup = initAsciiBackground(document);
+    };
+
+    document.addEventListener('astro:page-load', setup);
+    document.addEventListener('astro:before-swap', () => {
+      cleanup?.();
+      cleanup = undefined;
+    });
+    setup();
+  </script>
 </body>
 </html>

@@ -1,0 +1,10 @@
+---
+import { renderCodeLines, type CodeLine } from '../lib/code-panel';
+
+interface Props {
+  lines: CodeLine[];
+}
+
+const { lines } = Astro.props;
+---
+<div class="code-lines" set:html={renderCodeLines(lines)} />
