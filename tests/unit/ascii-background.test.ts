@@ -60,6 +60,25 @@ afterEach(() => {
 });
 
 describe('ASCII background', () => {
+  it('expands both static and interactive layers to cover the panel', () => {
+    panel.innerHTML = '<div class="ascii-layer ascii-base">/\n</div><div class="ascii-layer ascii-boost" data-ascii-boost>/\n</div>';
+    boost = panel.querySelector<HTMLElement>('[data-ascii-boost]')!;
+    Object.defineProperty(panel, 'clientWidth', { value: 1500 });
+    Object.defineProperty(panel, 'scrollHeight', { value: 1000 });
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+      width: 700, height: 16, left: 0, top: 0, right: 700, bottom: 16, x: 0, y: 0, toJSON: () => ({}),
+    });
+
+    const cleanup = initAsciiBackground(document);
+    const base = panel.querySelector('.ascii-base')!;
+    for (const layer of [base, boost]) {
+      const lines = layer.textContent!.split('\n');
+      expect(lines[0].length).toBeGreaterThanOrEqual(Math.ceil(1500 / 7));
+      expect(lines.length - 1).toBeGreaterThanOrEqual(Math.ceil(1000 / 16));
+    }
+    cleanup();
+  });
+
   it('does not activate for reduced motion', () => {
     media.reduced = true;
     const cleanup = initAsciiBackground(document);

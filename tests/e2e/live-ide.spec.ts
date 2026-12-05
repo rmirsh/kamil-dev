@@ -191,6 +191,34 @@ test('content, static code and blog links work without JavaScript', async ({ bro
   await context.close();
 });
 
+test('ASCII pattern covers the full panel after viewport resizing', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.evaluate(async () => { await document.fonts.ready; });
+
+  for (const viewport of [
+    { width: 390, height: 844 },
+    { width: 953, height: 932 },
+    { width: 2560, height: 1440 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await expect.poll(() => page.locator('.ascii-base').evaluate(element => {
+      const panel = element.closest('[data-ascii-panel]')!;
+      const probe = document.createElement('span');
+      probe.style.whiteSpace = 'pre';
+      probe.textContent = '0'.repeat(100);
+      element.appendChild(probe);
+      const characterWidth = probe.getBoundingClientRect().width / 100;
+      probe.remove();
+      const lines = element.textContent?.split('\n') ?? [];
+      return {
+        width: (lines[0]?.length ?? 0) * characterWidth >= panel.clientWidth,
+        height: (lines.length - 1) * parseFloat(getComputedStyle(element).lineHeight) >= panel.scrollHeight,
+      };
+    })).toEqual({ width: true, height: true });
+  }
+});
+
 test('reduced motion disables optional animation but keeps panel controls', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
