@@ -1001,3 +1001,85 @@ html[data-lang="ru"] .en { display: none; }
     animation: none;
   }
 }
+
+
+/* ── SELECTED PROJECT CASES ──────────────────────── */
+
+.case-section,
+.repository-section {
+  max-width: 620px;
+}
+
+.case-section {
+  margin-bottom: var(--s-7);
+}
+
+.case-list {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.case-card {
+  padding: var(--s-4);
+  background: var(--bg-1);
+  border: 1px solid var(--border-1);
+  border-radius: var(--r-sm);
+}
+
+.case-title {
+  margin-bottom: var(--s-2);
+  color: var(--fg-0);
+  font-size: var(--fs-18);
+}
+
+.case-summary,
+.case-card section p {
+  color: var(--fg-1);
+  font-size: var(--fs-13);
+  line-height: var(--lh-base);
+}
+
+.case-card section {
+  margin-top: var(--s-4);
+}
+
+.case-label {
+  margin-bottom: var(--s-1);
+  color: var(--fg-2);
+  font-size: var(--fs-11);
+  font-weight: var(--w-regular);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.case-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  margin-top: var(--s-4);
+}
+
+.case-results ul {
+  padding-left: var(--s-5);
+  color: var(--fg-1);
+  font-size: var(--fs-13);
+  line-height: var(--lh-base);
+}
+
+.case-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  margin-top: var(--s-4);
+  font-size: var(--fs-13);
+}
+
+.case-links a {
+  color: var(--syn-attr);
+  border-bottom: 1px solid transparent;
+}
+
+.case-links a:hover,
+.case-links a:focus-visible {
+  border-bottom-color: currentColor;
+}

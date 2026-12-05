@@ -1,0 +1,58 @@
+---
+import type { ProjectCase } from '../data/cases';
+
+interface Props {
+  case: ProjectCase;
+}
+
+const { case: item } = Astro.props;
+const hasLinks = Boolean(item.repositoryUrl || item.demoUrl || item.articleUrl);
+---
+<article class="case-card" data-case-id={item.id}>
+  <h3 class="case-title">
+    <span class="en">{item.title.en}</span><span class="ru">{item.title.ru}</span>
+  </h3>
+  <p class="case-summary">
+    <span class="en">{item.summary.en}</span><span class="ru">{item.summary.ru}</span>
+  </p>
+
+  <section class="case-task">
+    <h4 class="case-label"><span class="en">task</span><span class="ru">задача</span></h4>
+    <p><span class="en">{item.task.en}</span><span class="ru">{item.task.ru}</span></p>
+  </section>
+  <section class="case-role">
+    <h4 class="case-label"><span class="en">role</span><span class="ru">роль</span></h4>
+    <p><span class="en">{item.role.en}</span><span class="ru">{item.role.ru}</span></p>
+  </section>
+  <section class="case-architecture">
+    <h4 class="case-label"><span class="en">architecture</span><span class="ru">архитектура</span></h4>
+    <p><span class="en">{item.architecture.en}</span><span class="ru">{item.architecture.ru}</span></p>
+  </section>
+
+  <div class="case-stack" aria-label="technology stack">
+    {item.stack.map(technology => <span class="tag">{technology}</span>)}
+  </div>
+
+  {item.results.length > 0 && (
+    <section class="case-results">
+      <h4 class="case-label"><span class="en">confirmed results</span><span class="ru">подтверждённые результаты</span></h4>
+      <ul>
+        {item.results.map(result => <li><span class="en">{result.en}</span><span class="ru">{result.ru}</span></li>)}
+      </ul>
+    </section>
+  )}
+
+  {hasLinks && (
+    <div class="case-links">
+      {item.repositoryUrl && <a href={item.repositoryUrl} target="_blank" rel="noopener noreferrer">github ↗</a>}
+      {item.demoUrl && <a href={item.demoUrl} target="_blank" rel="noopener noreferrer"><span class="en">demo</span><span class="ru">демо</span> ↗</a>}
+      {item.articleUrl && (
+        <a
+          href={item.articleUrl}
+          target={item.articleUrl.startsWith('http') ? '_blank' : undefined}
+          rel={item.articleUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
+        ><span class="en">details</span><span class="ru">подробнее</span> →</a>
+      )}
+    </div>
+  )}
+</article>
