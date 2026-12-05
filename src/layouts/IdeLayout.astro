@@ -62,9 +62,12 @@ for (let r = 0; r < 1000; r++) {
         <slot name="code" />
       </div>
       <div class="split-divider"></div>
-      <div class="content-panel">
+      <div class="content-panel" data-ascii-panel>
         <div class="content-wrapper">
-          <div class="ascii-bg" aria-hidden="true">{ascii}</div>
+          <div class="ascii-bg" aria-hidden="true">
+            <div class="ascii-layer ascii-base">{ascii}</div>
+            <div class="ascii-layer ascii-boost" data-ascii-boost>{ascii}</div>
+          </div>
           <div class="content-inner">
             <slot name="content" />
           </div>
@@ -73,5 +76,21 @@ for (let r = 0; r < 1000; r++) {
     </div>
     <StatusBar section={section} sectionRu={sectionRu} sectionHref={sectionHref} />
   </div>
+  <script>
+    import { initAsciiBackground } from '../scripts/ascii-background';
+
+    let cleanup: (() => void) | undefined;
+    const setup = () => {
+      cleanup?.();
+      cleanup = initAsciiBackground(document);
+    };
+
+    document.addEventListener('astro:page-load', setup);
+    document.addEventListener('astro:before-swap', () => {
+      cleanup?.();
+      cleanup = undefined;
+    });
+    setup();
+  </script>
 </body>
 </html>

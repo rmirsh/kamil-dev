@@ -935,3 +935,43 @@ html[data-lang="ru"] .en { display: none; }
     justify-content: center;
   }
 }
+
+
+/* ── LOCAL ASCII REACTION ────────────────────────── */
+
+.ascii-bg {
+  opacity: 1;
+}
+
+.ascii-layer {
+  position: absolute;
+  inset: 0;
+  color: var(--fg-3);
+  opacity: 0.32;
+}
+
+.ascii-boost {
+  color: var(--ascii-boost);
+  opacity: 0;
+  mask-image: radial-gradient(circle 180px at var(--ascii-x, 50%) var(--ascii-y, 50%), #000 0%, transparent 72%);
+  transition: opacity var(--dur-base) var(--ease);
+}
+
+.ascii-boost.is-active {
+  opacity: 0.42;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ascii-boost {
+    display: none;
+  }
+
+  .cursor {
+    animation: none;
+  }
+
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
