@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 
 let errors: string[];
@@ -185,7 +186,8 @@ test('content, static code and blog links work without JavaScript', async ({ bro
   await expect(page.locator('.ascii-base')).not.toBeEmpty();
 
   await page.goto('http://127.0.0.1:4327/blog');
-  await expect(page.locator('.code-post-link:visible')).toHaveCount(7);
+  const postCount = readdirSync('src/content/blog').filter(file => file.endsWith('.mdx')).length;
+  await expect(page.locator('.code-post-link:visible')).toHaveCount(postCount);
   await expect(page.locator('.code-post-link:visible').first()).toHaveAttribute('href', /\/blog\/.+/);
 
   await page.goto('http://127.0.0.1:4327/projects');
