@@ -134,7 +134,7 @@ test('theme and language changes preserve pinning and expose accessible states',
   await expect(page.locator('#lang-btn')).toHaveAttribute('aria-label', /английский/);
   await expect(page.locator('#theme-btn')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#theme-btn')).toHaveAttribute('aria-label', /тёмную/);
-  await expect(page.locator('.section-label .ru')).toHaveText('stack');
+  await expect(page.locator('.ide-wrap:not(.theme-transition-snapshot) .section-label .ru')).toHaveText('stack');
   await page.locator('[data-code-target="stack-ai"]').click();
   await expect(page.locator('[data-detail-label]')).toHaveText('stack.ai');
 });
@@ -274,6 +274,7 @@ test('interactive text contrast and focus visibility pass in both themes', async
 
   for (const theme of ['dark', 'light']) {
     if (await page.locator('html').getAttribute('data-theme') !== theme) await page.locator('#theme-btn').click();
+    await expect(page.locator('.theme-transition-overlay')).toHaveCount(0);
     expect(await contrastRatio(page, '.tech-button')).toBeGreaterThanOrEqual(4.5);
     expect(await contrastRatio(page, '.profile-action.secondary')).toBeGreaterThanOrEqual(4.5);
     await openai.click();

@@ -1,3 +1,6 @@
+// src/scripts/settings.ts
+import { createThemeTransitionController, type Theme } from './theme-transition';
+
 function readSetting(key: 'lang' | 'theme'): string | null {
   try {
     return localStorage.getItem(key);
@@ -19,6 +22,8 @@ export function initSettings(doc: Document): () => void {
   const langButton = doc.getElementById('lang-btn');
   const themeButton = doc.getElementById('theme-btn');
   const abort = new AbortController();
+  const transitions = createThemeTransitionController(doc);
+  let themePending = false;
   const savedLang = readSetting('lang');
   const savedTheme = readSetting('theme');
 
@@ -29,12 +34,10 @@ export function initSettings(doc: Document): () => void {
     const lang = root.dataset.lang === 'ru' ? 'ru' : 'en';
     const theme = root.dataset.theme === 'light' ? 'light' : 'dark';
     root.lang = lang;
-
     const title = doc.querySelector<HTMLElement>('title[data-en][data-ru]');
     const description = doc.querySelector<HTMLMetaElement>('meta[name="description"][data-en][data-ru]');
     if (title) doc.title = title.dataset[lang] ?? doc.title;
     if (description) description.content = description.dataset[lang] ?? description.content;
-
     if (langButton) {
       langButton.textContent = lang === 'en' ? 'ru' : 'en';
       langButton.setAttribute('aria-pressed', String(lang === 'ru'));
@@ -49,6 +52,12 @@ export function initSettings(doc: Document): () => void {
     }
   };
 
+  const applyTheme = (next: Theme) => {
+    root.dataset.theme = next;
+    writeSetting('theme', next);
+    sync();
+  };
+
   langButton?.addEventListener('click', () => {
     const next = root.dataset.lang === 'ru' ? 'en' : 'ru';
     root.dataset.lang = next;
@@ -57,12 +66,21 @@ export function initSettings(doc: Document): () => void {
   }, { signal: abort.signal });
 
   themeButton?.addEventListener('click', () => {
-    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
-    root.dataset.theme = next;
-    writeSetting('theme', next);
-    sync();
+    if (themePending) return;
+    themePending = true;
+    themeButton.setAttribute('aria-disabled', 'true');
+    const next: Theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    void transitions.run(next, () => applyTheme(next)).finally(() => {
+      themePending = false;
+      if (themeButton.isConnected) themeButton.removeAttribute('aria-disabled');
+    });
   }, { signal: abort.signal });
 
   sync();
-  return () => abort.abort();
+  return () => {
+    abort.abort();
+    transitions.cancel();
+    themePending = false;
+    themeButton?.removeAttribute('aria-disabled');
+  };
 }
